@@ -5,6 +5,7 @@ public class breakableWall : MonoBehaviour
     public int health = 1;
     private Transform player;
     private bool inMyMeleeRange;
+    public bool strongWall = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -29,6 +30,11 @@ public class breakableWall : MonoBehaviour
     }
     public void TakeDamage(int damage)
     {
+        if(strongWall == true)
+        {
+            if(damage < 3)
+                return;
+        }
         health -= damage;
         if(health < 1)
         {
@@ -43,6 +49,10 @@ public class breakableWall : MonoBehaviour
     }
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (other.gameObject.name == "KickHitbox")
+        {
+            TakeDamage(4);
+        }
         if(other.gameObject.name == "Melee")
         {
             TakeDamage(1);
@@ -51,10 +61,7 @@ public class breakableWall : MonoBehaviour
         {
             TakeDamage(2);
         }
-        if (other.gameObject.name == "KickHitbox")
-        {
-            TakeDamage(4);
-        }
+        
 
     }
 }

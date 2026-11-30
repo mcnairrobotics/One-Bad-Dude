@@ -2,6 +2,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 using TMPro;
 using UnityEngine.Rendering;
 using Unity.VisualScripting;
@@ -67,6 +68,8 @@ public class PlayerMovement2D : MonoBehaviour
     public int maxMagic = 10;
     public Slider magicSlider;
     public int magicIndex = 0;
+    [SerializeField] private Texture2D magicWheelOutline;
+    internal Texture2D MagicWheelOutline => magicWheelOutline;
     [System.Serializable]
     public class MagicData
     {
@@ -90,6 +93,15 @@ public class PlayerMovement2D : MonoBehaviour
     [SerializeField]
     private RuntimeAnimatorController machinegunController;
     private InputManager input;
+    private InputAction magicWheelAction;
+    private MagicSelectionWheel magicWheel;
+    [Header("Dialogue UI")]
+    [SerializeField] private DialogueView dialogueViewPrefab;
+    private DialogueSession dialogue;
+    private MagicData castingMagic;
+    public Animator unlockMagicAnim;
+    public Image UnlockImage;
+    public TMPro.TMP_Text magicText;
     [Header("Step Assist")]
     public float maxStepHeight = 0.25f;
     public float stepProbeForward = 0.08f;
@@ -102,6 +114,7 @@ public class PlayerMovement2D : MonoBehaviour
     void Start()
     {
         input = GetComponent<InputManager>();
+        magicWheelAction = GetComponent<PlayerInput>()?.actions?.FindAction("Player/MagicWheel");
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         normalColor = sr.color;
@@ -125,7 +138,7 @@ public class PlayerMovement2D : MonoBehaviour
         }
         if (clipNum == 7)//eye power
         {
-            magic -= magicDataArray[magicIndex].magicCost;
+            magic -= (castingMagic ?? SelectedMagic)?.magicCost ?? 0;
             if (magic < 0)
                 magic = 0;
             
@@ -133,7 +146,7 @@ public class PlayerMovement2D : MonoBehaviour
         if (clipNum == 9)//shadowkick
         {
             rb.linearVelocity = new Vector2(jumpForce * 4 * transform.localScale.x, 0);//jumpForce * 1.7f
-            magic -= magicDataArray[magicIndex].magicCost;
+            magic -= (castingMagic ?? SelectedMagic)?.magicCost ?? 0;
             if (magic < 0)
                 magic = 0;
 
@@ -143,6 +156,30 @@ public class PlayerMovement2D : MonoBehaviour
 
     void Update()
     {
+        if (dialogue == null)
+            dialogue = new DialogueSession(this, dialogueViewPrefab);
+
+        bool wheelHasInput = magicWheelAction?.IsPressed() == true || magicWheel?.IsOpen == true;
+        if (dialogue.Update(input, wheelHasInput))
+        {
+            moveInput = 0;
+            upDownInput = 0;
+            input.ConsumeFire();
+            input.ClearFrameInput();
+            return;
+        }
+
+        if (magicWheelAction != null && magicDataArray != null && magicDataArray.Length > 0)
+        {
+            magicWheel ??= new MagicSelectionWheel(this);
+            if (magicWheel.Update(magicWheelAction, input))
+            {
+                moveInput = 0;
+                upDownInput = 0;
+                input.ClearFrameInput();
+                return;
+            }
+        }
         if(Time.timeScale == 0.0f)
             return;
         AmmoUpdate();
@@ -192,19 +229,11 @@ public class PlayerMovement2D : MonoBehaviour
             }
             // moveInput = 0;
         }
-        else if (input.SpecialPressed && (isGrounded || magicIndex == 1) && magic >= magicDataArray[magicIndex].magicCost && canMove)
+        else if (input.SpecialPressed && (isGrounded || magicIndex == 1) &&
+                 SelectedMagic is { unlocked: true } spell && magic >= spell.magicCost && canMove)
         {
-            //if(ammo < 0)
-            //    ammo = 0;
-            //if ((ammo > 0 && clipAmmo > 0) || Melee == true)
-            //{
-            animator.SetTrigger(magicDataArray[magicIndex].animTriggerName);
-            //}
-            //else
-            //{
-            //    PlayClip(2);
-            //}
-            // moveInput = 0;
+            castingMagic = spell;
+            animator.SetTrigger(spell.animTriggerName);
         }
         else if (input.ReloadPressed && isGrounded && !machinegunMode)//reload
         {
@@ -291,6 +320,32 @@ public class PlayerMovement2D : MonoBehaviour
             idling = false;
         }
         input.ClearFrameInput();
+    }
+
+    private MagicData SelectedMagic => GetMagic(magicIndex);
+
+    private MagicData GetMagic(int index) =>
+        magicDataArray != null && index >= 0 && index < magicDataArray.Length
+            ? magicDataArray[index]
+            : null;
+
+    public bool UnlockMagic(int index)
+    {
+        var spell = GetMagic(index);
+        if (spell == null)
+            return false;
+
+        spell.unlocked = true;
+        unlockMagicAnim.Play("MagicUnlock");
+        UnlockImage.sprite = spell.icon;
+        magicText.text = spell.displayName;
+        return true;
+    }
+
+    private void OnDisable()
+    {
+        magicWheel?.Close();
+        dialogue?.Close();
     }
     public void revertToPistol()
     {
@@ -604,7 +659,11 @@ void FixedUpdate()
         if(magic > maxMagic)
             magic = maxMagic;
         magicSlider.value = (float)magic / maxMagic;
-        magicIcon.sprite = magicDataArray[magicIndex].icon;
+        if (magicIcon != null)
+        {
+            magicIcon.sprite = SelectedMagic?.icon;
+            magicIcon.color = SelectedMagic is { unlocked: true } ? Color.white : Color.black;
+        }
         //old magic system
         /*for (int i = 0; i < magicIcons.Length; i++)
         {

@@ -50,6 +50,12 @@ public class InputManager : MonoBehaviour
             FirePressed = true;
     }
 
+    public void ConsumeFire()
+    {
+        FirePressed = false;
+        FireHeld = false;
+    }
+
     // Call this at the end of Update()
     public void ClearFrameInput()
     {
