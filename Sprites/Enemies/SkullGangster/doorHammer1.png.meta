@@ -6,7 +6,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -37,13 +37,13 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
+    wrapU: 1
+    wrapV: 1
     wrapW: 0
-  nPOTScale: 1
+  nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 0
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -52,9 +52,9 @@ TextureImporter:
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 0
+  alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -69,7 +69,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 4096
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -134,12 +134,694 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: doorHammer1_0
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 2500
+        width: 336
+        height: 754
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9dd11755403d3cb49979d5f62c05cfe3
+      internalID: 2127257158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_1
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 2523
+        width: 292
+        height: 756
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ab563625e36e4124a90fbee103dcce32
+      internalID: -1611161154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_2
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 2533
+        width: 258
+        height: 746
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e59f65716ced3d84fbba40692cfb7520
+      internalID: 481988849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_3
+      rect:
+        serializedVersion: 2
+        x: 980
+        y: 2498
+        width: 258
+        height: 732
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: faf473b6ef393e443970e31fd979b713
+      internalID: -2005904769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_4
+      rect:
+        serializedVersion: 2
+        x: 1254
+        y: 2498
+        width: 350
+        height: 732
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2a0c597c0f1abc64a84c488abca544a6
+      internalID: -93264925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_5
+      rect:
+        serializedVersion: 2
+        x: 1608
+        y: 2561
+        width: 448
+        height: 718
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: df8a0c126fa45f34484e20f8ee26bfbc
+      internalID: -303954475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_6
+      rect:
+        serializedVersion: 2
+        x: 2074
+        y: 2590
+        width: 420
+        height: 686
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4057eb016401d6f42b66a24eda8ff9de
+      internalID: -1234756683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_7
+      rect:
+        serializedVersion: 2
+        x: 2498
+        y: 2593
+        width: 404
+        height: 686
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 26308319c641294418e7a13f2454fe10
+      internalID: -647474863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_8
+      rect:
+        serializedVersion: 2
+        x: 2929
+        y: 2478
+        width: 350
+        height: 798
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 01c5c6e717c17d347b886cd5f888c0a0
+      internalID: 641549789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_9
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 1774
+        width: 384
+        height: 720
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a24adbab95b83ef42bae47a154296692
+      internalID: -215058324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_10
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 1767
+        width: 384
+        height: 752
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 28f96033cd618274e845193b0160ad72
+      internalID: -1550044144
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_11
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 1005
+        width: 268
+        height: 802
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 70844fac359503a4eb5a9e9ec2cd4a9d
+      internalID: 1803535730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_12
+      rect:
+        serializedVersion: 2
+        x: 1328
+        y: 1009
+        width: 238
+        height: 806
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e81484957b25c574c908fb73b4b13605
+      internalID: 1222451350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_13
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 1005
+        width: 236
+        height: 810
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bbadec41a684a04e920ce3e308a28b8
+      internalID: -917521245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_14
+      rect:
+        serializedVersion: 2
+        x: 1816
+        y: 969
+        width: 233
+        height: 858
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e39c9236e9e08f94cbd3a9c60afa858e
+      internalID: 673251636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_15
+      rect:
+        serializedVersion: 2
+        x: 2093
+        y: 940
+        width: 240
+        height: 916
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 16f08facc85aa2941870631776d86888
+      internalID: -1137539301
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_16
+      rect:
+        serializedVersion: 2
+        x: 2351
+        y: 925
+        width: 273
+        height: 948
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3866a070dbca7cd43ab321d79c9e5fc2
+      internalID: 249793268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_17
+      rect:
+        serializedVersion: 2
+        x: 2615
+        y: 912
+        width: 320
+        height: 862
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 174a5ff4de4f05243a8779d2aac10a87
+      internalID: 1883086013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_18
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 959
+        width: 262
+        height: 804
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 856eaa9ec8bf1924599166c704216515
+      internalID: -420760067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_19
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 993
+        width: 249
+        height: 770
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c1cb4d99b69c6ac4888c62e303716203
+      internalID: -1736585337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_20
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 969
+        width: 332
+        height: 790
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9a9a070141b478c4dbb87cdd5c5e84f8
+      internalID: -1210648139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_21
+      rect:
+        serializedVersion: 2
+        x: 2939
+        y: 912
+        width: 340
+        height: 852
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 129fe4b20e01bd146a57b8c1765a7603
+      internalID: 420245476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_22
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 125
+        width: 242
+        height: 766
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5ef36ffd1be48844e9dbf313e4deebf1
+      internalID: 711445560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_23
+      rect:
+        serializedVersion: 2
+        x: 331
+        y: 108
+        width: 244
+        height: 768
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72df7387c5ddf6c4ca7407ef0ae62ab9
+      internalID: -2077263157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_24
+      rect:
+        serializedVersion: 2
+        x: 605
+        y: 12
+        width: 300
+        height: 882
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac35050ef4a5c8d42b4a01940f6419ca
+      internalID: -562193233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_25
+      rect:
+        serializedVersion: 2
+        x: 967
+        y: 14
+        width: 288
+        height: 894
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c0c39ee020459e742ae215bf93bfdef6
+      internalID: 2058926189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_26
+      rect:
+        serializedVersion: 2
+        x: 1282
+        y: 6
+        width: 314
+        height: 902
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e62859ed29d03cd4e89d453e4f2e6ed8
+      internalID: -1168213882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_27
+      rect:
+        serializedVersion: 2
+        x: 1629
+        y: 2
+        width: 358
+        height: 905
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e2d68cef4585a594e8677fc90ae05c58
+      internalID: -831729628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_28
+      rect:
+        serializedVersion: 2
+        x: 1993
+        y: 2
+        width: 382
+        height: 906
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 655b7e19f210594428cd408eef520560
+      internalID: 1861891021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_29
+      rect:
+        serializedVersion: 2
+        x: 2427
+        y: 2
+        width: 398
+        height: 902
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1e0f0140b84349549b5cbb8bdac47d3c
+      internalID: 126504326
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: doorHammer1_30
+      rect:
+        serializedVersion: 2
+        x: 2875
+        y: 2
+        width: 404
+        height: 892
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7bb6dacff793b1c4ba69f2e681e44e4b
+      internalID: 1384807387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3a74d2c619127d24d8c0d86e572f9c29
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +830,38 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      doorHammer1_0: 2127257158
+      doorHammer1_1: -1611161154
+      doorHammer1_10: -1550044144
+      doorHammer1_11: 1803535730
+      doorHammer1_12: 1222451350
+      doorHammer1_13: -917521245
+      doorHammer1_14: 673251636
+      doorHammer1_15: -1137539301
+      doorHammer1_16: 249793268
+      doorHammer1_17: 1883086013
+      doorHammer1_18: -420760067
+      doorHammer1_19: -1736585337
+      doorHammer1_2: 481988849
+      doorHammer1_20: -1210648139
+      doorHammer1_21: 420245476
+      doorHammer1_22: 711445560
+      doorHammer1_23: -2077263157
+      doorHammer1_24: -562193233
+      doorHammer1_25: 2058926189
+      doorHammer1_26: -1168213882
+      doorHammer1_27: -831729628
+      doorHammer1_28: 1861891021
+      doorHammer1_29: 126504326
+      doorHammer1_3: -2005904769
+      doorHammer1_30: 1384807387
+      doorHammer1_4: -93264925
+      doorHammer1_5: -303954475
+      doorHammer1_6: -1234756683
+      doorHammer1_7: -647474863
+      doorHammer1_8: 641549789
+      doorHammer1_9: -215058324
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

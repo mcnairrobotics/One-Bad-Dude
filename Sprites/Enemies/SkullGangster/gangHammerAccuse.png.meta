@@ -6,7 +6,7 @@ TextureImporter:
   serializedVersion: 13
   mipmaps:
     mipMapMode: 0
-    enableMipMap: 1
+    enableMipMap: 0
     sRGBTexture: 1
     linearTexture: 0
     fadeOut: 0
@@ -37,13 +37,13 @@ TextureImporter:
     filterMode: 1
     aniso: 1
     mipBias: 0
-    wrapU: 0
-    wrapV: 0
+    wrapU: 1
+    wrapV: 1
     wrapW: 0
-  nPOTScale: 1
+  nPOTScale: 0
   lightmap: 0
   compressionQuality: 50
-  spriteMode: 0
+  spriteMode: 2
   spriteExtrude: 1
   spriteMeshType: 1
   alignment: 0
@@ -52,9 +52,9 @@ TextureImporter:
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
   spriteGenerateFallbackPhysicsShape: 1
   alphaUsage: 1
-  alphaIsTransparency: 0
+  alphaIsTransparency: 1
   spriteTessellationDetail: -1
-  textureType: 0
+  textureType: 8
   textureShape: 1
   singleChannelComponent: 0
   flipbookRows: 1
@@ -134,12 +134,386 @@ TextureImporter:
     forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
-    sprites: []
+    sprites:
+    - serializedVersion: 2
+      name: gangHammerAccuse_0
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 1656
+        width: 347
+        height: 746
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b20dcbe1c800ad24abce754856e6d6b0
+      internalID: -1577629124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_1
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 1659
+        width: 350
+        height: 743
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d75919a7bdbf8e14492b9c2a2e8ab76c
+      internalID: -1238346028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_2
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1656
+        width: 378
+        height: 746
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 98f47511f57180a438aa6525f43f315a
+      internalID: 481647586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_3
+      rect:
+        serializedVersion: 2
+        x: 1723
+        y: 1656
+        width: 427
+        height: 746
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9b7f89e3c6e5e74fbfc86ec6f26c13e
+      internalID: -1495811691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_4
+      rect:
+        serializedVersion: 2
+        x: 2256
+        y: 1629
+        width: 442
+        height: 747
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 516c26b76af789b40aa815ede99290d3
+      internalID: -2035831311
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_5
+      rect:
+        serializedVersion: 2
+        x: 2700
+        y: 1979
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a83bff8bd76b2e94a9ea1a4a25597ec7
+      internalID: -547414393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_6
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 842
+        width: 449
+        height: 750
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8b55a31a518b27941a172cfc82ad370e
+      internalID: 919425024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_7
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 876
+        width: 462
+        height: 749
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b5aecef2ca2a1c843a75e0cfaf29a06b
+      internalID: 843773790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_8
+      rect:
+        serializedVersion: 2
+        x: 1170
+        y: 876
+        width: 494
+        height: 751
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 76becf6e2895d14469e3ccae5d6cf6f0
+      internalID: -1115580670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_9
+      rect:
+        serializedVersion: 2
+        x: 1724
+        y: 876
+        width: 459
+        height: 751
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c5bddad5bccd25f488237e1747950de2
+      internalID: -1386169245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_10
+      rect:
+        serializedVersion: 2
+        x: 2256
+        y: 842
+        width: 445
+        height: 750
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac8a98f9087e2804fbbadfbd82653213
+      internalID: -963948663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_11
+      rect:
+        serializedVersion: 2
+        x: 43
+        y: 37
+        width: 442
+        height: 749
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4a1b0e40158dfb40b29b1b1e009ab0b
+      internalID: 2058039794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_12
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 39
+        width: 441
+        height: 747
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d7b1eb5462e3994ca145315436df498
+      internalID: -838931672
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_13
+      rect:
+        serializedVersion: 2
+        x: 1001
+        y: 37
+        width: 454
+        height: 749
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fb7a0939129750744ab2d9a1d407e322
+      internalID: -4245829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_14
+      rect:
+        serializedVersion: 2
+        x: 1488
+        y: 36
+        width: 399
+        height: 750
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1abbc808c16ca5344a8cd18dcaaf2add
+      internalID: 656374313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_15
+      rect:
+        serializedVersion: 2
+        x: 1936
+        y: 58
+        width: 327
+        height: 754
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dcf0db391ae0e414ba6006147b0d2bc6
+      internalID: 804068112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gangHammerAccuse_16
+      rect:
+        serializedVersion: 2
+        x: 2324
+        y: 58
+        width: 319
+        height: 754
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c48c057725afcf409074ffdcb3d44df
+      internalID: 1906782279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 9f10c3d7b9f6fcc4ab0b55682d490779
     internalID: 0
     vertices: []
     indices: 
@@ -148,7 +522,24 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      gangHammerAccuse_0: -1577629124
+      gangHammerAccuse_1: -1238346028
+      gangHammerAccuse_10: -963948663
+      gangHammerAccuse_11: 2058039794
+      gangHammerAccuse_12: -838931672
+      gangHammerAccuse_13: -4245829
+      gangHammerAccuse_14: 656374313
+      gangHammerAccuse_15: 804068112
+      gangHammerAccuse_16: 1906782279
+      gangHammerAccuse_2: 481647586
+      gangHammerAccuse_3: -1495811691
+      gangHammerAccuse_4: -2035831311
+      gangHammerAccuse_5: -547414393
+      gangHammerAccuse_6: 919425024
+      gangHammerAccuse_7: 843773790
+      gangHammerAccuse_8: -1115580670
+      gangHammerAccuse_9: -1386169245
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
