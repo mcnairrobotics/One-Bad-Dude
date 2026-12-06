@@ -283,3 +283,6 @@ SIGN4,Make some distance to run slide under the wall.,Toma distancia para correr
 SIGN5,"Go into doors for ammo, health and secrets.","Entra por las puertas para conseguir munición, salud y secretos.","Gehe durch Türen, um Munition, Gesundheit und Geheimnisse zu finden.","Entre dans les portes pour obtenir des munitions, de la santé et découvrir des secrets.","Entra nelle porte per trovare munizioni, salute e segreti.","Заходите в двери, чтобы найти боеприпасы, здоровье и секреты.",ドアに入ると、弾薬や体力、秘密を見つけられます。,"Entre pelas portas para encontrar munição, vida e segredos.",进入房门可以获得弹药、生命值和秘密。,"문으로 들어가 탄약, 체력, 비밀을 찾아보세요."
 SIGN6,"Beware, the nephilim!",¡Cuidado con los nefilim!,Hütet euch vor den Nephilim!,Attention aux nephilims !,Attenzione ai nefilim!,Остерегайтесь нефилимов!,ネフィリムに気をつけろ！,Cuidado com os nefilins!,小心尼腓人！,네피림을 조심해!
 SIGNGK,You need the gold key to enter.,Necesitas la llave dorada para entrar.,"Du brauchst den goldenen Schlüssel, um einzutreten.",Tu as besoin de la clé dorée pour entrer.,Hai bisogno della chiave d'oro per entrare.,"Чтобы войти, нужен золотой ключ.",入るには金の鍵が必要です。,Você precisa da chave dourada para entrar.,你需要金钥匙才能进入。,들어가려면 황금 열쇠가 필요합니다.
+SIGNSK,Only god's fastest warrior can break through these walls.,,,,,,,,,
+CUTINS,"Fire: Speed up
+Reload: Slow down",,,,,,,,,

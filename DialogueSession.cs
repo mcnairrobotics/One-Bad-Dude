@@ -19,6 +19,7 @@ internal sealed class DialogueSession
     private readonly List<DialogueInteractable.Reward[]> pendingRewards = new List<DialogueInteractable.Reward[]>();
     private Image[] choiceRows;
     private TMP_Text[] choiceLabels;
+    private Color[] replyTextColors;
     private RectTransform overlay;
     private RectTransform panel;
     private GameObject promptRoot;
@@ -28,12 +29,14 @@ internal sealed class DialogueSession
     private TMP_Text body;
     private TMP_Text hint;
     private DialogueInteractable conversation;
+    private cameraFollow dialogueCamera;
     private DialogueInteractable.Line line;
     private int lineIndex;
     private int characterCount;
     private float revealedCharacters;
     private int selectedChoice;
     private int firstChoice;
+    private int hoveredChoice = -1;
     private bool navigationHeld;
     private int NextLine => line.nextLine == -2 ? lineIndex + 1 : line.nextLine;
 
@@ -82,6 +85,13 @@ internal sealed class DialogueSession
         }
 
         conversation = nearby;
+        Camera camera = player.cam != null ? player.cam : Camera.main;
+        if (camera != null)
+        {
+            dialogueCamera = camera.GetComponent<cameraFollow>();
+            if (dialogueCamera != null)
+                dialogueCamera.SetDialogueTarget(conversation.CameraFocus);
+        }
         ShowLine(0);
         return true;
     }
@@ -117,24 +127,30 @@ internal sealed class DialogueSession
         if (mouse != null && Mathf.Abs(mouse.scroll.ReadValue().y) > 0f)
             MoveSelection(mouse.scroll.ReadValue().y > 0f ? -1 : 1);
 
-        if (click)
+        int hover = mouse != null ? FindHoveredReply(mouse.position.ReadValue()) : -1;
+        if (hover != hoveredChoice)
         {
-            Vector2 pointer = mouse.position.ReadValue();
-            for (int i = 0; i < choiceRows.Length; i++)
-            {
-                var row = choiceRows[i];
-                if (row.gameObject.activeSelf &&
-                    RectTransformUtility.RectangleContainsScreenPoint(row.rectTransform, pointer))
-                {
-                    ChooseReply(firstChoice + i);
-                    return;
-                }
-            }
+            hoveredChoice = hover;
+            RenderResponses();
         }
-        else if (input.FirePressed)
-        {
+
+        if (click && hover >= 0)
+            ChooseReply(hover);
+        else if (!click && input.FirePressed)
             ChooseReply(selectedChoice);
+    }
+
+    private int FindHoveredReply(Vector2 pointer)
+    {
+        for (int i = 0; i < choiceRows.Length; i++)
+        {
+            var row = choiceRows[i];
+            if (row.gameObject.activeInHierarchy &&
+                RectTransformUtility.RectangleContainsScreenPoint(row.rectTransform, pointer))
+                return firstChoice + i;
         }
+
+        return -1;
     }
 
     private void ChooseReply(int index)
@@ -184,6 +200,7 @@ internal sealed class DialogueSession
 
         selectedChoice = 0;
         firstChoice = 0;
+        hoveredChoice = -1;
         if (customView == null)
             panel.sizeDelta = new Vector2(840f, 196f + 40f * Mathf.Min(choices.Count, choiceRows.Length));
         RenderResponses();
@@ -211,6 +228,9 @@ internal sealed class DialogueSession
                 ? (customView != null ? customView.SelectedReplyColor : SelectedColor)
                 : (customView != null ? customView.ReplyColor : ChoiceColor);
             choiceLabels[i].text = choices[index].text;
+            choiceLabels[i].color = index == hoveredChoice
+                ? (customView != null ? customView.HoveredReplyTextColor : new Color32(255, 220, 149, 255))
+                : replyTextColors[i];
         }
 
         if (!complete)
@@ -235,6 +255,9 @@ internal sealed class DialogueSession
     {
         var rewardSource = conversation;
         conversation = null;
+        if (dialogueCamera != null)
+            dialogueCamera.SetDialogueTarget(null);
+        dialogueCamera = null;
         line = null;
         navigationHeld = false;
         if (panel != null)
@@ -263,6 +286,7 @@ internal sealed class DialogueSession
 
         choiceRows = new Image[VisibleChoices];
         choiceLabels = new TMP_Text[VisibleChoices];
+        replyTextColors = new Color[VisibleChoices];
         var root = new GameObject("Dialogue", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
         root.transform.SetParent(player.transform, false);
         overlay = (RectTransform)root.transform;
@@ -307,6 +331,7 @@ internal sealed class DialogueSession
             choiceLabels[i].fontSizeMin = 12;
             choiceLabels[i].fontSizeMax = 19;
             choiceLabels[i].overflowMode = TextOverflowModes.Ellipsis;
+            replyTextColors[i] = choiceLabels[i].color;
         }
 
         hint = Text("Controls", panel, new Vector2(792, 28), new Vector2(0, 18),
@@ -327,10 +352,12 @@ internal sealed class DialogueSession
         hint = customView.Controls;
         choiceRows = new Image[customView.ReplyRows.Length];
         choiceLabels = new TMP_Text[choiceRows.Length];
+        replyTextColors = new Color[choiceRows.Length];
         for (int i = 0; i < choiceRows.Length; i++)
         {
             choiceRows[i] = customView.ReplyRows[i].background;
             choiceLabels[i] = customView.ReplyRows[i].label;
+            replyTextColors[i] = choiceLabels[i].color;
         }
         panel.gameObject.SetActive(false);
     }

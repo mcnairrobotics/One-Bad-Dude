@@ -9472,6 +9472,8 @@ MonoBehaviour:
   difficultyText: {fileID: 0}
   TitleAnimator: {fileID: 0}
   volumeSlider: {fileID: 0}
+  cutsceneInput: {fileID: 0}
+  continuePrompt: {fileID: 0}
 --- !u!1 &1433101766
 GameObject:
   m_ObjectHideFlags: 0
@@ -10268,6 +10270,14 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 635907590462487885, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 635907590462487885, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
+      propertyPath: orthographic size
+      value: 6
+      objectReference: {fileID: 0}
     - target: {fileID: 1066462645186609919, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -10356,13 +10366,37 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4696887677722419408, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
       insertIndex: 0
       addedObject: {fileID: 1429464974}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 5789477228057085933, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1516980427}
   m_SourcePrefab: {fileID: 100100000, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
 --- !u!4 &1516980425 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4696887677722419408, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
   m_PrefabInstance: {fileID: 1516980424}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &1516980426 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 5789477228057085933, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
+  m_PrefabInstance: {fileID: 1516980424}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1516980427
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1516980426}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9339eefd29ab4cd3bab7cd4ff9b5f4f8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 1429464974}
+  followStrength: {x: 0.24, y: 0.18}
+  maxOffset: {x: 0.7, y: 0.25}
+  smoothTime: 0.22
 --- !u!1 &1523553924
 GameObject:
   m_ObjectHideFlags: 0

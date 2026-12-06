@@ -17,6 +17,13 @@ public class Teleport : MonoBehaviour
     {
         animator.Play("Teleport");
         collision.gameObject.transform.position = teleportOut.position;
+        if (collision.TryGetComponent<PlayerMovement2D>(out var player))
+        {
+            Camera camera = player.cam != null ? player.cam : Camera.main;
+            if (camera != null && camera.TryGetComponent<cameraFollow>(out var follow))
+                follow.SnapToPlayer();
+        }
+
         otherCollider.enabled = false;
         Animator anim2;
         if(otherCollider.gameObject.TryGetComponent<Animator>(out anim2))

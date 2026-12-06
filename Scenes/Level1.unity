@@ -25564,6 +25564,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 1
+  strongWall: 0
 --- !u!1 &1064430353
 GameObject:
   m_ObjectHideFlags: 0
@@ -28947,6 +28948,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   health: 1
+  strongWall: 0
 --- !u!1001 &1286047303
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -42878,6 +42880,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 474478602149139582, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 5.85
+      objectReference: {fileID: 0}
     - target: {fileID: 2688205928226551131, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -42939,12 +42945,16 @@ PrefabInstance:
       value: 0.9
       objectReference: {fileID: 0}
     - target: {fileID: 7528157605669577819, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
+      propertyPath: magic
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7528157605669577819, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
       propertyPath: bikeAnim
       value: 
       objectReference: {fileID: 640358503}
     - target: {fileID: 7528157605669577819, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
       propertyPath: magicIndex
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7545317925951284255, guid: f244166dca997a34886e95ee5e9111ba, type: 3}
       propertyPath: m_AnchorMax.x

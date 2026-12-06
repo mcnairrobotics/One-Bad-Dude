@@ -1093,7 +1093,7 @@ MonoBehaviour:
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
-          m_StringArgument: Title
+          m_StringArgument: Ep2Cut1
           m_BoolArgument: 0
         m_CallState: 2
 --- !u!114 &314355325
@@ -5291,6 +5291,8 @@ MonoBehaviour:
   difficultyText: {fileID: 0}
   TitleAnimator: {fileID: 0}
   volumeSlider: {fileID: 0}
+  cutsceneInput: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  continuePrompt: {fileID: 0}
 --- !u!1 &1393051142
 GameObject:
   m_ObjectHideFlags: 0
@@ -7151,18 +7153,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 1924443769}
     m_Modifications:
-    - target: {fileID: 2125194959506570624, guid: 4a6c0fea01b48a04ba5bc32181ee04b9, type: 3}
-      propertyPath: m_Color.b
-      value: 0.35406902
-      objectReference: {fileID: 0}
-    - target: {fileID: 2125194959506570624, guid: 4a6c0fea01b48a04ba5bc32181ee04b9, type: 3}
-      propertyPath: m_Color.g
-      value: 0.8415094
-      objectReference: {fileID: 0}
-    - target: {fileID: 2125194959506570624, guid: 4a6c0fea01b48a04ba5bc32181ee04b9, type: 3}
-      propertyPath: m_Color.r
-      value: 0.51139104
-      objectReference: {fileID: 0}
     - target: {fileID: 2089760919948257628, guid: 37a69e03236ae114dba43fea41023f27, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.9899117
@@ -7218,6 +7208,18 @@ PrefabInstance:
     - target: {fileID: 2784492974178030193, guid: 37a69e03236ae114dba43fea41023f27, type: 3}
       propertyPath: m_IsActive
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2125194959506570624, guid: 4a6c0fea01b48a04ba5bc32181ee04b9, type: 3}
+      propertyPath: m_Color.b
+      value: 0.35406902
+      objectReference: {fileID: 0}
+    - target: {fileID: 2125194959506570624, guid: 4a6c0fea01b48a04ba5bc32181ee04b9, type: 3}
+      propertyPath: m_Color.g
+      value: 0.8415094
+      objectReference: {fileID: 0}
+    - target: {fileID: 2125194959506570624, guid: 4a6c0fea01b48a04ba5bc32181ee04b9, type: 3}
+      propertyPath: m_Color.r
+      value: 0.51139104
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

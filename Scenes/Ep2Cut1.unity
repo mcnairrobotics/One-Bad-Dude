@@ -26468,6 +26468,8 @@ MonoBehaviour:
   difficultyText: {fileID: 0}
   TitleAnimator: {fileID: 0}
   volumeSlider: {fileID: 0}
+  cutsceneInput: {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
+  continuePrompt: {fileID: 0}
 --- !u!1 &2042194848
 GameObject:
   m_ObjectHideFlags: 0

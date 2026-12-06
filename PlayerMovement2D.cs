@@ -94,6 +94,8 @@ public class PlayerMovement2D : MonoBehaviour
     private RuntimeAnimatorController machinegunController;
     private InputManager input;
     private InputAction magicWheelAction;
+    private PlayerInput playerInput;
+    private MagicUnlockHint magicUnlockHint;
     private MagicSelectionWheel magicWheel;
     [Header("Dialogue UI")]
     [SerializeField] private DialogueView dialogueViewPrefab;
@@ -114,7 +116,8 @@ public class PlayerMovement2D : MonoBehaviour
     void Start()
     {
         input = GetComponent<InputManager>();
-        magicWheelAction = GetComponent<PlayerInput>()?.actions?.FindAction("Player/MagicWheel");
+        playerInput = GetComponent<PlayerInput>();
+        magicWheelAction = playerInput?.actions?.FindAction("Player/MagicWheel");
         rb = GetComponent<Rigidbody2D>();
         sr = GetComponent<SpriteRenderer>();
         normalColor = sr.color;
@@ -160,7 +163,10 @@ public class PlayerMovement2D : MonoBehaviour
             dialogue = new DialogueSession(this, dialogueViewPrefab);
 
         bool wheelHasInput = magicWheelAction?.IsPressed() == true || magicWheel?.IsOpen == true;
-        if (dialogue.Update(input, wheelHasInput))
+        bool dialogueHasInput = dialogue.Update(input, wheelHasInput);
+        magicUnlockHint?.Update(magicWheelAction, playerInput?.currentControlScheme,
+            dialogueHasInput || wheelHasInput || dead);
+        if (dialogueHasInput)
         {
             moveInput = 0;
             upDownInput = 0;
@@ -265,6 +271,9 @@ public class PlayerMovement2D : MonoBehaviour
             }
             else
                 rb.linearVelocity = new Vector2(rb.linearVelocity.x, jumpForce * 1.2f);
+
+            if (rb.linearVelocity.y > 0f && cam != null && cam.TryGetComponent<cameraFollow>(out var follow))
+                follow.BeginJump();
         }
         else if (input.FirePressed && !isGrounded)//jump kick
         {
@@ -335,10 +344,21 @@ public class PlayerMovement2D : MonoBehaviour
         if (spell == null)
             return false;
 
+        bool newlyUnlocked = !spell.unlocked;
         spell.unlocked = true;
-        unlockMagicAnim.Play("MagicUnlock");
-        UnlockImage.sprite = spell.icon;
-        magicText.text = spell.displayName;
+        if (unlockMagicAnim != null)
+            unlockMagicAnim.Play("MagicUnlock");
+        if (UnlockImage != null)
+            UnlockImage.sprite = spell.icon;
+        if (magicText != null)
+            magicText.text = spell.displayName;
+        magicIndex = index;
+        magic = maxMagic;//fill magic bar
+        if (newlyUnlocked)
+        {
+            magicUnlockHint ??= new MagicUnlockHint(transform);
+            magicUnlockHint.Schedule();
+        }
         return true;
     }
 
@@ -346,6 +366,7 @@ public class PlayerMovement2D : MonoBehaviour
     {
         magicWheel?.Close();
         dialogue?.Close();
+        magicUnlockHint?.Close();
     }
     public void revertToPistol()
     {

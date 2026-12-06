@@ -62,6 +62,8 @@ public sealed class DialogueInteractable : MonoBehaviour
     [SerializeField] private string characterName;
     [SerializeField] private Color characterColor = new Color32(247, 201, 131, 255);
     [SerializeField, Min(0.1f)] private float interactionRadius = 2f;
+    [SerializeField, Tooltip("Optional camera focus point. Defaults to the character's transform.")]
+    private Transform cameraFocus;
     [SerializeField] private Line[] lines;
 
     private static readonly List<DialogueInteractable> Active = new List<DialogueInteractable>();
@@ -70,6 +72,7 @@ public sealed class DialogueInteractable : MonoBehaviour
 
     internal string CharacterName => string.IsNullOrWhiteSpace(characterName) ? gameObject.name : characterName;
     internal Color CharacterColor => characterColor;
+    internal Transform CameraFocus => cameraFocus != null ? cameraFocus : transform;
     internal void DisableFutureConversations() => dialogueClosedPermanently = true;
 
     private void OnEnable() => Active.Add(this);

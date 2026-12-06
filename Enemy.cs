@@ -256,7 +256,8 @@ public class Enemy : MonoBehaviour
     public void TakeDamage(int damage)
     {
         health -= damage;
-        if(health < 1 && dead == false)
+        rb.linearVelocity = new Vector2(player.localScale.x * 9, rb.linearVelocity.y);
+        if (health < 1 && dead == false)
         {
             player.GetComponent<PlayerMovement2D>().kills += 1;
             dead = true;
@@ -267,7 +268,7 @@ public class Enemy : MonoBehaviour
             if(inMyMeleeRange == true)
                 player.GetComponent<PlayerMovement2D>().Melee = false;
             inMyMeleeRange = false;
-            if(sceneToSwitch != "")
+            if (sceneToSwitch != "")
                 Invoke("NewScene", deathTime);
             else
                 Destroy(gameObject, deathTime);

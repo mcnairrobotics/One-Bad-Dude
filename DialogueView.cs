@@ -23,6 +23,7 @@ public sealed class DialogueView : MonoBehaviour
     [SerializeField] private ReplyRow[] replyRows;
     [SerializeField] private Color replyColor = new Color32(45, 31, 53, 255);
     [SerializeField] private Color selectedReplyColor = new Color32(107, 61, 113, 255);
+    [SerializeField] private Color hoveredReplyTextColor = new Color32(255, 220, 149, 255);
 
     internal GameObject PromptRoot => promptRoot;
     internal TMP_Text Prompt => prompt;
@@ -33,6 +34,7 @@ public sealed class DialogueView : MonoBehaviour
     internal ReplyRow[] ReplyRows => replyRows;
     internal Color ReplyColor => replyColor;
     internal Color SelectedReplyColor => selectedReplyColor;
+    internal Color HoveredReplyTextColor => hoveredReplyTextColor;
 
     internal bool HasRequiredBindings()
     {
