@@ -10,21 +10,46 @@ public class Bullet : MonoBehaviour
     private Rigidbody2D rb;
     public AudioClip[] clips;
     public GameObject bulletImpact;
+    public bool failOnStart = false;
 
     void Start()
     {
-        rb = GetComponent<Rigidbody2D>();
+        rb = GetComponent<Rigidbody2D>();     
+        if (failOnStart)
+        {
+            GameObject bullet2 = Instantiate(bulletImpact, transform.position, transform.rotation);
+            Vector3 scale = bullet2.transform.localScale;
+            scale.x *= transform.localScale.x;
+            bullet2.transform.localScale = scale;
+            bullet2.GetComponent<AudioSource>().clip = clips[Random.Range(0, 2)];
+            bullet2.GetComponent<AudioSource>().Play();
+            Destroy(bullet2, 1);
+            Destroy(gameObject);
+        }
+        else
+        {
+            // Make sure the bullet moves forward
+            rb.linearVelocity = transform.right * speed * transform.localScale.x;
 
-        // Make sure the bullet moves forward
-        rb.linearVelocity = transform.right * speed * transform.localScale.x;
-
-        // Destroy the bullet after its lifetime expires
-        Destroy(gameObject, lifetime);
+            // Destroy the bullet after its lifetime expires
+            Destroy(gameObject, lifetime);
+        }
     }
     void OnTriggerStay2D(Collider2D other)
     {
         if (other.name == "GodHitbox")
         {
+            Destroy(gameObject);
+        }
+        else if (!other.CompareTag("Sign"))
+        {
+            GameObject bullet2 = Instantiate(bulletImpact, transform.position, transform.rotation);
+            Vector3 scale = bullet2.transform.localScale;
+            scale.x *= transform.localScale.x;
+            bullet2.transform.localScale = scale;
+            bullet2.GetComponent<AudioSource>().clip = clips[Random.Range(0, 2)];
+            bullet2.GetComponent<AudioSource>().Play();
+            Destroy(bullet2, 1);
             Destroy(gameObject);
         }
     }

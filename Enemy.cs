@@ -10,6 +10,7 @@ public class Enemy : MonoBehaviour
     [Header("Movement Settings")]
     public float moveSpeed = 2f;
     public float changeDirectionTime = 2f;
+    [SerializeField, Range(0f, 1f)] private float painRecoilScale = 0.65f;
 
     [Header("Detection Settings")]
     public float visionRange = 8f;
@@ -47,6 +48,10 @@ public class Enemy : MonoBehaviour
     public bool charge;
     private bool smellsPlayer;
     private float initalScale;
+    private int painFrame = -1;
+    private ContactFilter2D wallFilter;
+    private readonly RaycastHit2D[] wallHits = new RaycastHit2D[1];
+    private readonly Collider2D[] wallOverlaps = new Collider2D[1];
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -55,6 +60,8 @@ public class Enemy : MonoBehaviour
         anim = gameObject.GetComponent<Animator>();
         audio = gameObject.GetComponent<AudioSource>();
         rb = GetComponent<Rigidbody2D>();
+        wallFilter.SetLayerMask(obstacleLayer | LayerMask.GetMask("SolidGround"));
+        wallFilter.useTriggers = false;
         player = GameObject.FindGameObjectWithTag("Player").transform;
         PickRandomDirection();
         if(PlayerPrefs.GetInt("Difficulty") != 0 && health < 6)
@@ -87,6 +94,9 @@ public class Enemy : MonoBehaviour
         // isGrounded = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance, groundLayer);
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         anim.SetBool("Falling", !isGrounded);
+        if (IsRecoiling())
+            return;
+
         if (!isGrounded)
         {
             // Don’t try to walk while in air
@@ -158,11 +168,12 @@ public class Enemy : MonoBehaviour
         Vector2 dirToPlayer = (player.position - Eyes.position).normalized;
         float distance = Vector2.Distance(transform.position, player.position);
         float yDistance = Mathf.Abs(transform.position.y - player.position.y);
+        bool inAttackRange = distance <= visionRange && yDistance < yVisionRange;
         if(distance < 5f)
         {
             player.GetComponent<PlayerMovement2D>().Melee = true;
             inMyMeleeRange = true;
-            if(hasMeleeAttack)
+            if(hasMeleeAttack && HasClearPathToPlayer())
                 anim.SetTrigger("Melee");
         }
         else
@@ -171,7 +182,7 @@ public class Enemy : MonoBehaviour
                 player.GetComponent<PlayerMovement2D>().Melee = false;
             inMyMeleeRange = false;
         }
-        if (distance <= visionRange && yDistance < yVisionRange)
+        if (inAttackRange)
         {
             //print("within range");
             // Optional: add line of sight (no walls in the way)
@@ -203,12 +214,50 @@ public class Enemy : MonoBehaviour
 
     void ShootAtPlayer()
     {
-        if (bulletPrefab == null || firePoint == null) return;
+        if (dead || IsRecoiling() || bulletPrefab == null)//|| !HasMuzzleClearance()
+            return;
+
         audio.PlayOneShot(clips[0]);
         GameObject bullet = Instantiate(bulletPrefab, firePoint.position, firePoint.rotation);
         Vector3 scale = bullet.transform.localScale;
         scale.x *= transform.localScale.x;
         bullet.transform.localScale = scale;
+        if(!HasMuzzleClearance())
+        {
+            bullet.GetComponent<Bullet>().failOnStart = true;
+        }
+    }
+
+    private bool IsRecoiling() =>
+        Time.frameCount == painFrame || anim.GetCurrentAnimatorStateInfo(0).IsName("ThugPain");
+
+    private bool HasClearPathToPlayer()
+    {
+        if (player == null)
+            return false;
+
+        Vector2 origin = new Vector2(rb.position.x, Eyes.position.y);
+        return !WallBetween(origin, player.position);
+    }
+
+    private bool HasMuzzleClearance()
+    {
+        if (firePoint == null)
+            return false;
+
+        Vector2 muzzle = firePoint.position;
+        Vector2 origin = new Vector2(rb.position.x, muzzle.y);
+        Vector2 forward = firePoint.right * Mathf.Sign(transform.localScale.x);
+        return !WallBetween(origin, muzzle) &&
+               !WallBetween(muzzle, muzzle + forward * 0.15f) &&
+               Physics2D.OverlapCircle(muzzle, 0.08f, wallFilter, wallOverlaps) == 0;
+    }
+
+    private bool WallBetween(Vector2 origin, Vector2 destination)
+    {
+        Vector2 path = destination - origin;
+        return Physics2D.OverlapPoint(origin, wallFilter, wallOverlaps) > 0 ||
+               Physics2D.Raycast(origin, path.normalized, wallFilter, wallHits, path.magnitude) > 0;
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
@@ -227,22 +276,19 @@ public class Enemy : MonoBehaviour
         if (other.gameObject.name == "Melee")
         {
             audio.PlayOneShot(clips[5]);
-            TakeDamage(1);
-            rb.linearVelocity = new Vector2(player.localScale.x *15, rb.linearVelocity.y);
+            TakeDamage(1, 15f);
 
         }
         if (other.gameObject.name == "GodHitbox")
         {
             audio.PlayOneShot(clips[5]);
-            TakeDamage(1);
-            rb.linearVelocity = new Vector2(player.localScale.x*15, rb.linearVelocity.y);
+            TakeDamage(1, 15f);
 
         }
         if (other.gameObject.name == "KickHitbox")
         {
             audio.PlayOneShot(clips[5]);
-            TakeDamage(3);
-            rb.linearVelocity = new Vector2(player.localScale.x * 30, rb.linearVelocity.y);
+            TakeDamage(3, 30f);
 
         }
 
@@ -253,11 +299,20 @@ public class Enemy : MonoBehaviour
         Gizmos.color = Color.red;
         Gizmos.DrawWireSphere(transform.position, visionRange);
     }
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage) => TakeDamage(damage, 9f);
+
+    private void TakeDamage(int damage, float deathRecoil)
     {
+        if (dead)
+            return;
+
         health -= damage;
-        rb.linearVelocity = new Vector2(player.localScale.x * 9, rb.linearVelocity.y);
-        if (health < 1 && dead == false)
+        float direction = player == null ? -transform.localScale.x : transform.position.x - player.position.x;
+        if (Mathf.Approximately(direction, 0f) && player != null)
+            direction = player.localScale.x;
+        float recoil = health < 1 ? deathRecoil : deathRecoil * painRecoilScale;
+        rb.linearVelocity = new Vector2(Mathf.Sign(direction) * recoil, rb.linearVelocity.y);
+        if (health < 1)
         {
             player.GetComponent<PlayerMovement2D>().kills += 1;
             dead = true;
@@ -273,8 +328,11 @@ public class Enemy : MonoBehaviour
             else
                 Destroy(gameObject, deathTime);
         }
-        else if(dead == false)
+        else
         {
+            painFrame = Time.frameCount;
+            anim.ResetTrigger("Attack");
+            anim.ResetTrigger("Melee");
             audio.PlayOneShot(clips[6]);
             anim.Play("ThugPain");
         }
