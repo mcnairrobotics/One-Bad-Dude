@@ -1,0 +1,919 @@
+fileFormatVersion: 2
+guid: a481c1f7478226c44bdcfd097d60fc10
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 4096
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: StaffGloat1Joey_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3056
+        width: 463
+        height: 944
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: eb79864523e795b49b4f681db47591dc
+      internalID: -1623245358
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_2
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 3056
+        width: 470
+        height: 943
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: fab9d9ce73f9a3e4fa8f426969249c52
+      internalID: -2001123847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_4
+      rect:
+        serializedVersion: 2
+        x: 982
+        y: 3054
+        width: 468
+        height: 946
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0a1085da71d3fe74db3ca2d6082b9255
+      internalID: 550085118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_6
+      rect:
+        serializedVersion: 2
+        x: 1470
+        y: 3028
+        width: 450
+        height: 944
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: af2fdb21b4143684281744a8746d5890
+      internalID: -1042910276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_7
+      rect:
+        serializedVersion: 2
+        x: 1977
+        y: 3021
+        width: 439
+        height: 947
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c82e65246c2e4cf49968a7eef74b046f
+      internalID: 470595824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_8
+      rect:
+        serializedVersion: 2
+        x: 2478
+        y: 3021
+        width: 425
+        height: 951
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ef611fe61132518478b9d90ccbbfc411
+      internalID: -302802272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_9
+      rect:
+        serializedVersion: 2
+        x: 2957
+        y: 3034
+        width: 397
+        height: 953
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 284bae4ba607c4c4b8a25ebd3ede46b9
+      internalID: 403788060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_10
+      rect:
+        serializedVersion: 2
+        x: 3422
+        y: 3020
+        width: 427
+        height: 980
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 725b049e4aaea9b4fbcb5592b5161b99
+      internalID: -254022105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_11
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 1971
+        width: 420
+        height: 972
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1bd519abff162cf4cae77a75feb62bbb
+      internalID: 46862161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_12
+      rect:
+        serializedVersion: 2
+        x: 829
+        y: 1932
+        width: 458
+        height: 952
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aadb6e81d6832a44182c3d68615f8b6d
+      internalID: 613760396
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_13
+      rect:
+        serializedVersion: 2
+        x: 1290
+        y: 1970
+        width: 441
+        height: 946
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4bac1a41061a12e4480d57d8261af9b9
+      internalID: 40382546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_14
+      rect:
+        serializedVersion: 2
+        x: 1731
+        y: 1950
+        width: 377
+        height: 1013
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 997c1832ff6ae4b4889dc50f172f5bf9
+      internalID: -186837821
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_15
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 1948
+        width: 341
+        height: 1033
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a2596a12d8b754141b020beea3830fb1
+      internalID: -568475248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_16
+      rect:
+        serializedVersion: 2
+        x: 2461
+        y: 1933
+        width: 387
+        height: 1030
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 34ab32719372d96428c4da00142ec170
+      internalID: 1646074805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_17
+      rect:
+        serializedVersion: 2
+        x: 2877
+        y: 2720
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f64f9081ed340854d894c8028af83b25
+      internalID: 1684916588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_18
+      rect:
+        serializedVersion: 2
+        x: 2898
+        y: 1937
+        width: 494
+        height: 993
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f0d4b6ee51ef45d449b5270415dc026b
+      internalID: 132506643
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_19
+      rect:
+        serializedVersion: 2
+        x: 3425
+        y: 1987
+        width: 519
+        height: 955
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ff84b5035ff37ea46894945c7dacd3b7
+      internalID: -1600265345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_21
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 952
+        width: 426
+        height: 965
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c734fc1e7828d0745941f0df6da52aed
+      internalID: 138089540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_22
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 952
+        width: 424
+        height: 965
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c941c204e6ab02f46ad17d24bc43ca1b
+      internalID: 2108346055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_23
+      rect:
+        serializedVersion: 2
+        x: 968
+        y: 949
+        width: 414
+        height: 963
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7500cc553dbe9a24ab899493cc69602f
+      internalID: -1536515018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_24
+      rect:
+        serializedVersion: 2
+        x: 1446
+        y: 971
+        width: 409
+        height: 962
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 719a723c09ac0bf408bd54ad92bf9420
+      internalID: 2022181466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_25
+      rect:
+        serializedVersion: 2
+        x: 2085
+        y: 968
+        width: 435
+        height: 961
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e7958c8deadf694a8f052ccd97186f2
+      internalID: 539222932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_26
+      rect:
+        serializedVersion: 2
+        x: 2566
+        y: 962
+        width: 459
+        height: 932
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b33b738ed8d67fa4bb19b0e0d92521a8
+      internalID: -504658400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_27
+      rect:
+        serializedVersion: 2
+        x: 3025
+        y: 991
+        width: 472
+        height: 916
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 58e8e90b5e3879c4d95c775e626b5699
+      internalID: -249195117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_28
+      rect:
+        serializedVersion: 2
+        x: 3519
+        y: 991
+        width: 481
+        height: 906
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 63462460827cd784486c3166dd75ad25
+      internalID: -816592497
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_29
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 0
+        width: 489
+        height: 908
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9e4b9c3ad6b4d9e44903e8c71a40f00a
+      internalID: -1402684035
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_30
+      rect:
+        serializedVersion: 2
+        x: 593
+        y: 0
+        width: 473
+        height: 897
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4aca97c64988a6b4c859fd901d026021
+      internalID: 1516782349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_31
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 0
+        width: 444
+        height: 913
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 037f7703f41e5414cac6c5ac4c4ef9dc
+      internalID: -1712823849
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_32
+      rect:
+        serializedVersion: 2
+        x: 1591
+        y: 0
+        width: 456
+        height: 949
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c9673d25d97349c48b8ffd59d1a5ed01
+      internalID: 2089057116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_33
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 0
+        width: 457
+        height: 936
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f348a25eb02fa7b488ecc88442cfb98f
+      internalID: 1423318196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_34
+      rect:
+        serializedVersion: 2
+        x: 2552
+        y: 0
+        width: 462
+        height: 951
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e92ba4f9f74e0c844b35459b66611429
+      internalID: 1273157947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_35
+      rect:
+        serializedVersion: 2
+        x: 3035
+        y: 0
+        width: 462
+        height: 951
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f1955ae0eca04f24680fcd034e9c7d27
+      internalID: -697086121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StaffGloat1Joey_36
+      rect:
+        serializedVersion: 2
+        x: 3546
+        y: 0
+        width: 454
+        height: 951
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9938429c783338b468dedb63af83c8c3
+      internalID: -28022698
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: de9ccc66a7d320e4e9c777723cea0f08
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      StaffGloat1Joey_0: -1623245358
+      StaffGloat1Joey_1: 597691161
+      StaffGloat1Joey_10: -254022105
+      StaffGloat1Joey_11: 46862161
+      StaffGloat1Joey_12: 613760396
+      StaffGloat1Joey_13: 40382546
+      StaffGloat1Joey_14: -186837821
+      StaffGloat1Joey_15: -568475248
+      StaffGloat1Joey_16: 1646074805
+      StaffGloat1Joey_17: 1684916588
+      StaffGloat1Joey_18: 132506643
+      StaffGloat1Joey_19: -1600265345
+      StaffGloat1Joey_2: -2001123847
+      StaffGloat1Joey_20: -753966605
+      StaffGloat1Joey_21: 138089540
+      StaffGloat1Joey_22: 2108346055
+      StaffGloat1Joey_23: -1536515018
+      StaffGloat1Joey_24: 2022181466
+      StaffGloat1Joey_25: 539222932
+      StaffGloat1Joey_26: -504658400
+      StaffGloat1Joey_27: -249195117
+      StaffGloat1Joey_28: -816592497
+      StaffGloat1Joey_29: -1402684035
+      StaffGloat1Joey_3: -1359981246
+      StaffGloat1Joey_30: 1516782349
+      StaffGloat1Joey_31: -1712823849
+      StaffGloat1Joey_32: 2089057116
+      StaffGloat1Joey_33: 1423318196
+      StaffGloat1Joey_34: 1273157947
+      StaffGloat1Joey_35: -697086121
+      StaffGloat1Joey_36: -28022698
+      StaffGloat1Joey_4: 550085118
+      StaffGloat1Joey_5: 402354072
+      StaffGloat1Joey_6: -1042910276
+      StaffGloat1Joey_7: 470595824
+      StaffGloat1Joey_8: -302802272
+      StaffGloat1Joey_9: 403788060
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

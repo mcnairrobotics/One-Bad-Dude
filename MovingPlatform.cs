@@ -39,4 +39,15 @@ public class MovingPlatform : MonoBehaviour
         collision.transform.SetParent(null);
         
     }
+    void OnTriggerEnter2D(Collider2D collision)
+    {
+        if(!collision.transform.parent.CompareTag("Player"))
+            collision.transform.SetParent(transform);
+    }
+    void OnTriggerExit2D(Collider2D collision)
+    {
+        if (!collision.transform.parent.CompareTag("Player"))
+            collision.transform.SetParent(null);
+
+    }
 }
