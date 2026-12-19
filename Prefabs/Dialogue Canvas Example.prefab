@@ -115,6 +115,7 @@ MonoBehaviour:
     label: {fileID: 1143}
   replyColor: {r: 0.05055178, g: 0.05055178, b: 0.2264151, a: 0.6901961}
   selectedReplyColor: {r: 0.8867924, g: 0.8290184, b: 0, a: 0.74509805}
+  hoveredReplyTextColor: {r: 1, g: 0.8627451, b: 0.58431375, a: 1}
 --- !u!1 &1010
 GameObject:
   m_ObjectHideFlags: 0

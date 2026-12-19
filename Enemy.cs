@@ -11,6 +11,7 @@ public class Enemy : MonoBehaviour
     public float moveSpeed = 2f;
     public float changeDirectionTime = 2f;
     [SerializeField, Range(0f, 1f)] private float painRecoilScale = 0.65f;
+    [SerializeField, Min(0.1f)] private float lungeSpeed = 12f;
 
     [Header("Detection Settings")]
     public float visionRange = 8f;
@@ -52,6 +53,10 @@ public class Enemy : MonoBehaviour
     private ContactFilter2D wallFilter;
     private readonly RaycastHit2D[] wallHits = new RaycastHit2D[1];
     private readonly Collider2D[] wallOverlaps = new Collider2D[1];
+    private readonly RaycastHit2D[] lungeHits = new RaycastHit2D[8];
+    private float lungeRemaining;
+    private float lungeDirection;
+    private bool lunging;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -94,7 +99,7 @@ public class Enemy : MonoBehaviour
         // isGrounded = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance, groundLayer);
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         anim.SetBool("Falling", !isGrounded);
-        if (IsRecoiling())
+        if (IsRecoiling() || lunging)
             return;
 
         if (!isGrounded)
@@ -139,6 +144,48 @@ public class Enemy : MonoBehaviour
             rb.linearVelocity = moveDirection * moveSpeed;
             anim.SetFloat("Speed", Mathf.Abs(moveDirection.x));
         }
+    }
+
+    // Animation Event: the float argument is the maximum travel in world units.
+    public void LungeTowardPlayer(float distance)
+    {
+        if (dead || rb == null || player == null || IsRecoiling() || !(distance > 0f))
+            return;
+
+        float deltaX = player.position.x - rb.position.x;
+        lungeRemaining = Mathf.Min(distance, Mathf.Abs(deltaX));
+        lungeDirection = Mathf.Sign(deltaX);
+        lunging = lungeRemaining > 0.001f;
+    }
+
+    private void FixedUpdate()
+    {
+        if (!lunging)
+            return;
+
+        float travel = Mathf.Min(lungeRemaining, lungeSpeed * Time.fixedDeltaTime);
+        if (travel <= 0.001f)
+        {
+            lunging = false;
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            return;
+        }
+
+        int hitCount = rb.Cast(Vector2.right * lungeDirection, wallFilter, lungeHits, travel + 0.02f);
+        for (int i = 0; i < hitCount; i++)
+        {
+            var hit = lungeHits[i];
+            if (hit.normal.x * lungeDirection < -0.5f)
+                travel = Mathf.Min(travel, Mathf.Max(0f, hit.distance - 0.02f));
+        }
+
+        rb.linearVelocity = new Vector2(lungeDirection * travel / Time.fixedDeltaTime, rb.linearVelocity.y);
+        lungeRemaining = travel <= 0.001f ? 0f : lungeRemaining - travel;
+    }
+
+    private void OnDisable()
+    {
+        lunging = false;
     }
 
     void PickRandomDirection()
@@ -306,6 +353,7 @@ public class Enemy : MonoBehaviour
         if (dead)
             return;
 
+        lunging = false;
         health -= damage;
         float direction = player == null ? -transform.localScale.x : transform.position.x - player.position.x;
         if (Mathf.Approximately(direction, 0f) && player != null)
