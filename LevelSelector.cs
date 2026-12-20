@@ -20,7 +20,7 @@ public class LevelSelector : MonoBehaviour
 
     public Image levelImage;
     public LocalizedText levelText;
-
+    public TMP_Text timeText;
     private int currentLevel = 0;
 
     private void Start()
@@ -63,7 +63,14 @@ public class LevelSelector : MonoBehaviour
     private void UpdateLevel()
     {
         Level level = levels[currentLevel];
-
+        if(PlayerPrefs.GetInt(level.sceneName + "_BestTime", 999) == 999)
+        {
+            timeText.text = "Time: N/A";
+        }
+        else
+        {
+            timeText.text = "Time: " + PlayerPrefs.GetInt(level.sceneName + "_BestTime", 999) + "";
+        }
         levelImage.sprite = level.image;
         levelText.updateKey(level.levelName);
     }

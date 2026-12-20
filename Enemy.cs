@@ -45,6 +45,16 @@ public class Enemy : MonoBehaviour
     public Transform Eyes;
     public bool inMyMeleeRange;
     public bool hasMeleeAttack;
+    [Header("Melee Grab")]
+    [SerializeField] private bool enableMeleeGrab;
+    [SerializeField, Min(0.1f)] private float grabRange = 5f;
+    [SerializeField, Min(1)] private int escapePresses = 10;
+    [SerializeField, Min(0f)] private float grabLiftHeight = 1.5f;
+    [SerializeField, Min(0f)] private float grabCooldown = 2.5f;
+    private PlayerMovement2D grabbedPlayer;
+    private Animator grabParentAnimator;
+    private float parentSpeedBeforeGrab;
+    private float nextGrabTime;
     public bool disableParentAnimator;
     public float deathTime = 1;
     private bool playerInSight = false;
@@ -53,9 +63,11 @@ public class Enemy : MonoBehaviour
     public UnityEngine.Rendering.Universal.Light2D spriteLight;
     public SpriteRenderer sr;
     public bool charge;
+    [SerializeField, Tooltip("Stop horizontal movement during attack animations.")]
+    private bool stopWhileAttacking;
     private bool smellsPlayer;
-    private float initalScale;
     private int painFrame = -1;
+    private int attackFacingFrame = -1;
     private ContactFilter2D wallFilter;
     private readonly RaycastHit2D[] wallHits = new RaycastHit2D[1];
     private readonly Collider2D[] wallOverlaps = new Collider2D[1];
@@ -67,8 +79,6 @@ public class Enemy : MonoBehaviour
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        initalScale = transform.localScale.y;
-
         anim = gameObject.GetComponent<Animator>();
         audio = gameObject.GetComponent<AudioSource>();
         rb = GetComponent<Rigidbody2D>();
@@ -101,6 +111,8 @@ public class Enemy : MonoBehaviour
        // if(spriteLight != null)
         //    spriteLight.m_LightCookieSprite = sr.sprite;
         if (dead) return;
+        if (grabbedPlayer != null)
+            return;
         if (player == null)
         {
             player = GameObject.FindGameObjectWithTag("Player").transform;
@@ -117,6 +129,32 @@ public class Enemy : MonoBehaviour
         if (IsRecoiling() || lunging)
             return;
 
+        if (stopWhileAttacking && IsAttacking())
+        {
+            rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
+            anim.SetFloat("Speed", 0f);
+            return;
+        }
+
+        if (enableMeleeGrab && Time.time >= nextGrabTime &&
+            Vector2.Distance(transform.position, player.position) <= grabRange &&
+            HasClearPathToPlayer() && player.TryGetComponent<PlayerMovement2D>(out var target) &&
+            target.TryBeginGrab(this, escapePresses, grabLiftHeight))
+        {
+            grabbedPlayer = target;
+            rb.linearVelocity = Vector2.zero;
+            anim.ResetTrigger("Attack");
+            anim.ResetTrigger("Melee");
+            anim.Play("SquidGrab", 0, 0f);
+            grabParentAnimator = transform.parent != null ? transform.parent.GetComponent<Animator>() : null;
+            if (grabParentAnimator != null)
+            {
+                parentSpeedBeforeGrab = grabParentAnimator.speed;
+                grabParentAnimator.speed = 0f;
+            }
+            return;
+        }
+
         if (!isGrounded)
         {
             // Don’t try to walk while in air
@@ -130,7 +168,7 @@ public class Enemy : MonoBehaviour
             // Stop walking when attacking
             if(charge == false)
             {
-                rb.linearVelocity = Vector2.zero;
+                rb.linearVelocity = new Vector2(0f, rb.linearVelocity.y);
                 anim.SetFloat("Speed", Mathf.Abs(rb.linearVelocity.x));
 
             }
@@ -140,7 +178,8 @@ public class Enemy : MonoBehaviour
                 rb.AddForce(new Vector2(moveDirection.x * moveSpeed * 1.2f, 0));
 
             }
-            //FacePlayer();
+            if (bulletPrefab != null && !charge)
+                FaceForAttack();
 
             anim.SetTrigger("Attack");
             //anim.Play("ThugAttack");
@@ -156,7 +195,9 @@ public class Enemy : MonoBehaviour
             if (Time.time >= nextDirectionChangeTime)
                 PickRandomDirection();
 
-            rb.linearVelocity = moveDirection * moveSpeed;
+            float walkVelocity = moveDirection.x * moveSpeed;
+            FaceHorizontal(walkVelocity);
+            rb.linearVelocity = new Vector2(walkVelocity, rb.linearVelocity.y);
             anim.SetFloat("Speed", Mathf.Abs(moveDirection.x));
         }
     }
@@ -164,7 +205,7 @@ public class Enemy : MonoBehaviour
     // Animation Event: the float argument is the maximum travel in world units.
     public void LungeTowardPlayer(float distance)
     {
-        if (dead || rb == null || player == null || IsRecoiling() || !(distance > 0f))
+        if (dead || stopWhileAttacking || rb == null || player == null || IsRecoiling() || !(distance > 0f))
             return;
 
         float deltaX = player.position.x - rb.position.x;
@@ -175,6 +216,9 @@ public class Enemy : MonoBehaviour
 
     private void FixedUpdate()
     {
+        if (grabbedPlayer != null)
+            return;
+
         if (!lunging)
         {
             if (!dead && isGrounded && !IsRecoiling())
@@ -205,7 +249,24 @@ public class Enemy : MonoBehaviour
 
     private void OnDisable()
     {
+        EndGrab();
         lunging = false;
+    }
+
+    internal void EndGrab()
+    {
+        if (grabbedPlayer == null)
+            return;
+
+        var releasedPlayer = grabbedPlayer;
+        grabbedPlayer = null;
+        nextGrabTime = Time.time + grabCooldown;
+        if (grabParentAnimator != null)
+            grabParentAnimator.speed = parentSpeedBeforeGrab;
+        grabParentAnimator = null;
+        releasedPlayer.EndGrab(this);
+        if (!dead && anim != null && anim.isActiveAndEnabled)
+            anim.Play("ThugIdle", 0, 0f);
     }
 
     void PickRandomDirection()
@@ -213,19 +274,15 @@ public class Enemy : MonoBehaviour
         if (alwaysLookTowardsPlayer)
         {
             nextDirectionChangeTime = Time.time + changeDirectionTime;
-            if(player.position.x > transform.position.x)
-                transform.localScale = new Vector3(initalScale, initalScale, initalScale);
-            else
-                transform.localScale = new Vector3(-initalScale, initalScale, initalScale);
+            FacePlayer();
         }
         else
         {
-            moveDirection = new Vector2(Random.Range(-1f, 1f),  rb.linearVelocity.y).normalized;
+            moveDirection = new Vector2(Random.Range(-1f, 1f), 0f).normalized;
             if (smellsPlayer && Random.Range(0, 4) < 2)
                 moveDirection.x = 0;
             nextDirectionChangeTime = Time.time + changeDirectionTime;
-            if (moveDirection.x > 0) transform.localScale = new Vector3(initalScale, initalScale, initalScale);
-            else if (moveDirection.x < 0) transform.localScale = new Vector3(-initalScale, initalScale, initalScale);
+            FaceHorizontal(moveDirection.x);
         }
         
     }
@@ -241,7 +298,10 @@ public class Enemy : MonoBehaviour
             player.GetComponent<PlayerMovement2D>().Melee = true;
             inMyMeleeRange = true;
             if(hasMeleeAttack && HasClearPathToPlayer())
+            {
+                FaceForAttack();
                 anim.SetTrigger("Melee");
+            }
         }
         else
         {
@@ -274,14 +334,38 @@ public class Enemy : MonoBehaviour
 
     void FacePlayer()
     {
-        Vector2 lookDir = player.position - transform.position;
-        float angle = Mathf.Atan2(lookDir.y, lookDir.x) * Mathf.Rad2Deg;
-        transform.rotation = Quaternion.Euler(0f, 0f, angle);
+        if (player == null)
+            return;
+
+        FaceHorizontal(player.position.x - transform.position.x);
     }
+
+    private void FaceHorizontal(float direction)
+    {
+        if (Mathf.Abs(direction) < 0.01f || attackFacingFrame == Time.frameCount || IsAttacking())
+            return;
+
+        Vector3 facing = transform.localScale;
+        facing.x = Mathf.Abs(facing.x) * Mathf.Sign(direction);
+        transform.localScale = facing;
+    }
+
+    private void FaceForAttack()
+    {
+        FacePlayer();
+        attackFacingFrame = Time.frameCount;
+    }
+
+    private static bool IsAttackState(AnimatorStateInfo state) =>
+        state.IsName("ThugAttack") || state.IsName("CyclopsMeleeAttack");
+
+    private bool IsAttacking() =>
+        IsAttackState(anim.GetCurrentAnimatorStateInfo(0)) ||
+        (anim.IsInTransition(0) && IsAttackState(anim.GetNextAnimatorStateInfo(0)));
 
     void ShootAtPlayer()
     {
-        if (dead || (IsRecoiling() && !screwClearance) || bulletPrefab == null)//|| !HasMuzzleClearance()
+        if (dead || (IsRecoiling() && !screwClearance) || bulletPrefab == null || firePoint == null)
             return;
 
         audio.PlayOneShot(clips[0]);
@@ -373,6 +457,7 @@ public class Enemy : MonoBehaviour
         if (dead)
             return;
 
+        EndGrab();
         lunging = false;
         health -= damage;
         float direction = player == null ? -transform.localScale.x : transform.position.x - player.position.x;

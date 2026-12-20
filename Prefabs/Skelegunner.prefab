@@ -417,7 +417,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.3416171, y: 0}
+  m_Offset: {x: -0.3416171, y: 0.25696766}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -427,7 +427,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 2.5567656, y: 8.2921505}
+  m_Size: {x: 2.5567656, y: 7.7782154}
   m_EdgeRadius: 0
 --- !u!50 &690359841787012163
 Rigidbody2D:
@@ -470,10 +470,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   health: 2
   dead: 0
-  moveSpeed: 5
-  changeDirectionTime: 2
+  moveSpeed: 6
+  changeDirectionTime: 1
   painRecoilScale: 0.65
-  lungeSpeed: -12
+  lungeSpeed: -20
+  maxStepHeight: 1.2
+  stepProbeForward: 0.08
+  stepSkin: 0.02
   visionRange: 10
   yVisionRange: 2
   playerLayer:
@@ -502,13 +505,20 @@ MonoBehaviour:
   Eyes: {fileID: 4479732849054030592}
   inMyMeleeRange: 0
   hasMeleeAttack: 0
+  enableMeleeGrab: 0
+  grabRange: 5
+  escapePresses: 10
+  grabLiftHeight: 1.5
+  grabCooldown: 2.5
   disableParentAnimator: 0
   deathTime: 1
   sceneToSwitch: 
   alwaysLookTowardsPlayer: 0
   spriteLight: {fileID: 0}
   sr: {fileID: 0}
-  charge: 1
+  charge: 0
+  stopWhileAttacking: 1
+  screwClearance: 0
 --- !u!82 &6486759271040591055
 AudioSource:
   m_ObjectHideFlags: 0

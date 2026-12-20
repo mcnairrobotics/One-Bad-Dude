@@ -17,6 +17,7 @@ public class cameraFollow : MonoBehaviour
     [SerializeField, Range(-0.36f, 0.36f), Tooltip("Normal vertical framing as a fraction of the view's half-height. Negative places the player higher on screen.")]
     private float verticalFramingOffset = 0.05f;
     [SerializeField, Range(0f, 0.2f)] private float jumpZoom = 0.07f;
+    [SerializeField, Range(0f, 0.4f)] private float grabZoom = 0.16f;
 
     private readonly List<CameraSizeVolume> sizeVolumes = new List<CameraSizeVolume>();
     private Camera followCamera;
@@ -27,6 +28,8 @@ public class cameraFollow : MonoBehaviour
     private float sizeVelocity;
     private float jumpBlend;
     private float jumpVelocity;
+    private float grabBlend;
+    private float grabZoomVelocity;
     private bool jumping;
     private float followY;
     private float followVelocity;
@@ -66,6 +69,10 @@ public class cameraFollow : MonoBehaviour
 
     private float UpdateZoom(Vector2 position, bool snap)
     {
+        bool grabbed = playerMovement != null && playerMovement.IsGrabbed;
+        if (grabbed)
+            jumping = false;
+
         float targetSize = defaultSize;
         float smoothTime = 0.25f;
         float strongestBlend = -1f;
@@ -101,7 +108,9 @@ public class cameraFollow : MonoBehaviour
                 ref jumpVelocity, jumping ? 0.18f : 0.28f);
         }
 
-        float size = baseSize * (1f + jumpZoom * jumpBlend);
+        grabBlend = Mathf.SmoothDamp(grabBlend, grabbed ? 1f : 0f,
+            ref grabZoomVelocity, grabbed ? 0.16f : 0.28f);
+        float size = baseSize * (1f + jumpZoom * jumpBlend - grabZoom * grabBlend);
         if (followCamera != null)
             followCamera.orthographicSize = size;
         return size;

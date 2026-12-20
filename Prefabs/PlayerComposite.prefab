@@ -10333,6 +10333,7 @@ MonoBehaviour:
   dialogueBlendTime: 0.28
   verticalFramingOffset: 0.05
   jumpZoom: 0.07
+  grabZoom: 0.226
 --- !u!1 &5854423115802039528
 GameObject:
   m_ObjectHideFlags: 0
@@ -11753,14 +11754,21 @@ MonoBehaviour:
   Keys: 0
   kills: 0
   ranks:
-  - Goody Goody
-  - Self Defense
+  - Pacifist
   - Survivor
+  - Warrior
   - Killer
   - Vicious Killer!
-  - Utter Terror!
-  - COMPLETE ANIMAL!
+  - Utter TERROR!
+  - Raging Madman!
   - Unstoppable
+  timeRanks:
+  - Lightning Fast
+  - Swift
+  - Quick
+  - Average
+  - Cautious
+  - Slow
   shotsText: {fileID: 6788934496059228138}
   killsText: {fileID: 3621518936317715653}
   timeText: {fileID: 8818105729110257483}

@@ -49,6 +49,7 @@ public class PlayerMovement2D : MonoBehaviour
     public int Keys = 0;
     public int kills = 0;
     public string[] ranks = { "Peaceful", "Self Defense",  "Survivor", "Killer", "Viscious Killer!", "Utter Terror!", "COMPLETE ANIMAL!", "Unstoppable"};
+    public string[] timeRanks = { "Lightning Fast", "Swift", "Quick", "Average", "Cautious", "Slow" };
     public TMPro.TMP_Text shotsText;
     public TMPro.TMP_Text killsText;
     public TMPro.TMP_Text timeText;
@@ -112,6 +113,17 @@ public class PlayerMovement2D : MonoBehaviour
     public Image magicIcon;
 
     private Collider2D playerCollider;
+    private Enemy grabber;
+    private RigidbodyConstraints2D constraintsBeforeGrab;
+    private TMP_Text grabPrompt;
+    private int grabPressesRemaining;
+    private bool playingGrabAnimation;
+    private float grabTargetHeight;
+    internal bool IsGrabbed => grabber != null;
+    private readonly RaycastHit2D[] grabLiftHits = new RaycastHit2D[1];
+    private static readonly int GrabbedAnimation = Animator.StringToHash("Base Layer.PlayerSquidGrabbed");
+    private static readonly int IdleAnimation = Animator.StringToHash("Base Layer.Idle");
+    private float startingTime;
 
     void Start()
     {
@@ -127,6 +139,7 @@ public class PlayerMovement2D : MonoBehaviour
         flash.SetActive(true);
         playerCollider = GetComponent<Collider2D>();
         signText.clearText();
+        startingTime = Time.time;
     }
     public void PlayClip(int clipNum)
     {
@@ -164,6 +177,19 @@ public class PlayerMovement2D : MonoBehaviour
         {
             input.ConsumeFire();
             input.ClearFrameInput();
+            return;
+        }
+
+        if (grabber != null)
+        {
+            grabPressesRemaining -= (input.FirePressed ? 1 : 0) + (input.JumpPressed ? 1 : 0) +
+                (input.ReloadPressed ? 1 : 0) + (input.SpecialPressed ? 1 : 0);
+            input.ConsumeFire();
+            input.ClearFrameInput();
+            if (dead || grabPressesRemaining <= 0)
+                grabber.EndGrab();
+            else
+                grabPrompt.text = $"Mash buttons to break free!";
             return;
         }
 
@@ -372,9 +398,81 @@ public class PlayerMovement2D : MonoBehaviour
 
     private void OnDisable()
     {
+        if (grabber != null)
+            grabber.EndGrab();
         magicWheel?.Close();
         dialogue?.Close();
         magicUnlockHint?.Close();
+    }
+
+    internal bool TryBeginGrab(Enemy enemy, int presses, float liftHeight)
+    {
+        if (grabber != null || dead || dynamicallyMovingX || !isActiveAndEnabled ||
+            SharedGameMenu.BlocksGameplay || rb == null || input == null)
+            return false;
+
+        grabber = enemy;
+        grabPressesRemaining = Mathf.Max(1, presses);
+        magicWheel?.Close();
+        dialogue?.Close();
+        input.ConsumeFire();
+        input.ClearFrameInput();
+        moveInput = 0f;
+        upDownInput = 0f;
+        constraintsBeforeGrab = rb.constraints;
+        grabTargetHeight = rb.position.y + Mathf.Max(0f, liftHeight);
+        rb.linearVelocity = Vector2.zero;
+        rb.constraints = RigidbodyConstraints2D.FreezeAll;
+        playingGrabAnimation = animator.HasState(0, GrabbedAnimation);
+        if (playingGrabAnimation)
+            animator.Play(GrabbedAnimation, 0, 0f);
+        if (grabPrompt == null)
+            grabPrompt = CreateGrabPrompt();
+        grabPrompt.text = $"Mash buttons to break free!  {grabPressesRemaining}";
+        grabPrompt.transform.parent.gameObject.SetActive(true);
+        return true;
+    }
+
+    internal void EndGrab(Enemy enemy)
+    {
+        if (grabber != enemy)
+            return;
+
+        grabber = null;
+        rb.constraints = constraintsBeforeGrab;
+        grabPrompt.transform.parent.gameObject.SetActive(false);
+        if (playingGrabAnimation && !dead && animator.isActiveAndEnabled && animator.HasState(0, IdleAnimation))
+            animator.Play(IdleAnimation, 0, 0f);
+    }
+
+    private TMP_Text CreateGrabPrompt()
+    {
+        var root = new GameObject("Grab Escape Prompt", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
+        root.transform.SetParent(transform, false);
+        var canvas = root.GetComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 120;
+        var scaler = root.GetComponent<CanvasScaler>();
+        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
+        scaler.referenceResolution = new Vector2(1280, 720);
+        var panel = new GameObject("Mash Prompt", typeof(RectTransform), typeof(UnityEngine.UI.Image));
+        var rect = (RectTransform)panel.transform;
+        rect.SetParent(root.transform, false);
+        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.77f);
+        rect.sizeDelta = new Vector2(520f, 56f);
+        var background = panel.GetComponent<UnityEngine.UI.Image>();
+        background.color = new Color32(25, 16, 33, 0);
+        background.raycastTarget = false;
+        var label = new GameObject("Instructions", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
+        label.transform.SetParent(rect, false);
+        label.rectTransform.anchorMin = Vector2.zero;
+        label.rectTransform.anchorMax = Vector2.one;
+        label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero;
+        label.alignment = TextAlignmentOptions.Center;
+        label.fontSize = 27f;
+        label.color = new Color32(255, 220, 149, 255);
+        label.raycastTarget = false;
+        return label;
     }
     public void revertToPistol()
     {
@@ -392,13 +490,22 @@ public class PlayerMovement2D : MonoBehaviour
     }
     public IEnumerator win()
     {
-        timeText.text = "Time " + (int)Time.time;
+        timeText.text = "Time " + (int)(Time.time - startingTime);
         killsText.text = "Kills " + kills;
         shotsText.text = "Shots " + shotsTaken;
+        if((int)(Time.time - startingTime) <= PlayerPrefs.GetInt(SceneManager.GetActiveScene().name + "_BestTime", 999) || PlayerPrefs.GetInt(SceneManager.GetActiveScene().name + "_BestTime", 999) == 0)
+        {
+            print("New Best Time!");
+            PlayerPrefs.SetInt(SceneManager.GetActiveScene().name + "_BestTime", (int)(Time.time - startingTime));
+
+        }
         int rankValue = (kills+9)/10;
         if(rankValue > ranks.Length - 1)
             rankValue = ranks.Length - 1;
-        ranksText.text = ranks[rankValue];
+        int timeRankValue = (int)(Time.time - startingTime) / 45;
+        if(timeRankValue > timeRanks.Length - 1)
+            timeRankValue = timeRanks.Length - 1;
+        ranksText.text = timeRanks[timeRankValue] + " " + ranks[rankValue];
         StatScreen.SetActive(true);
         dead = true;
         yield return new WaitForSeconds(6);
@@ -417,6 +524,11 @@ public class PlayerMovement2D : MonoBehaviour
     }
 void FixedUpdate()
 {
+    if (grabber != null)
+    {
+        LiftDuringGrab();
+        return;
+    }
     if (dead) return;
     if (dynamicallyMovingX) return;
     if (!canMove)
@@ -460,6 +572,26 @@ void FixedUpdate()
     {
         SmallStepAssist.TryStep(rb, playerCollider, direction * Mathf.Abs(moveInput * moveSpeed),
             groundLayer | groundLayerSolid, maxStepHeight, stepProbeForward, stepSkin);
+    }
+
+    private void LiftDuringGrab()
+    {
+        float rise = Mathf.Min(grabTargetHeight - rb.position.y, 6.5f * Time.fixedDeltaTime);
+        if (rise <= 0f)
+            return;
+
+        if (playerCollider != null && playerCollider.enabled)
+        {
+            const float clearance = 0.02f;
+            var filter = new ContactFilter2D { useTriggers = false };
+            filter.SetLayerMask(groundLayerSolid);
+            Bounds bounds = playerCollider.bounds;
+            var size = new Vector2(Mathf.Max(0.01f, bounds.size.x - 2f * clearance), bounds.size.y);
+            var center = (Vector2)bounds.center + Vector2.up * clearance;
+            if (Physics2D.BoxCast(center, size, 0f, Vector2.up, filter, grabLiftHits, rise) > 0)
+                rise = Mathf.Min(rise, Mathf.Max(0f, grabLiftHits[0].distance));
+        }
+        rb.position += Vector2.up * rise;
     }
 
     private void OnDrawGizmos()
@@ -533,11 +665,14 @@ void FixedUpdate()
         if (!dead)
         {
            health -= 1;
+            if (grabber != null)
+                grabber.EndGrab();
             animator.Play("Pain");
             audio.PlayOneShot(clips[3]);
             if (health < 1)
             {
                 dead = true;
+                
                 animator.Play("Die");
                 yield return new WaitForSeconds(1f);
                 SceneManager.LoadScene(SceneManager.GetActiveScene().buildIndex);
