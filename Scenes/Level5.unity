@@ -8579,6 +8579,10 @@ PrefabInstance:
       propertyPath: skeletonSpawnChance
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
+      propertyPath: skelegunnerSpawnChance
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5996398154178918612, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: m_Name
       value: Door
@@ -14961,6 +14965,10 @@ PrefabInstance:
       propertyPath: skeletonSpawnChance
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
+      propertyPath: skelegunnerSpawnChance
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5996398154178918612, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: m_Name
       value: Door
@@ -18490,6 +18498,10 @@ PrefabInstance:
       propertyPath: skeletonSpawnChance
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
+      propertyPath: skelegunnerSpawnChance
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5996398154178918612, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: m_Name
       value: Door
@@ -21744,6 +21756,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4493163057561697378, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
+      propertyPath: m_Size.x
+      value: 2.34
+      objectReference: {fileID: 0}
+    - target: {fileID: 4493163057561697378, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
+      propertyPath: m_Size.y
+      value: 8.142014
+      objectReference: {fileID: 0}
     - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: gunnerSpawnChance
       value: 3
@@ -21751,6 +21771,10 @@ PrefabInstance:
     - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: skeletonSpawnChance
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
+      propertyPath: skelegunnerSpawnChance
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5996398154178918612, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: m_Name
@@ -22099,6 +22123,10 @@ PrefabInstance:
     - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: skeletonSpawnChance
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
+      propertyPath: skelegunnerSpawnChance
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5996398154178918612, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: m_Name
@@ -24292,6 +24320,10 @@ PrefabInstance:
       propertyPath: skeletonSpawnChance
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 7886004147409593195, guid: 36c590aecd443a743aab40c70c88d4d2, type: 3}
+      propertyPath: skelegunnerSpawnChance
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8381790386420833704, guid: 36c590aecd443a743aab40c70c88d4d2, type: 3}
       propertyPath: m_Name
       value: GatedDoor
@@ -24848,6 +24880,10 @@ PrefabInstance:
       propertyPath: skeletonSpawnChance
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
+      propertyPath: skelegunnerSpawnChance
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 5996398154178918612, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: m_Name
       value: Door
@@ -25223,6 +25259,10 @@ PrefabInstance:
     - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: skeletonSpawnChance
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
+      propertyPath: skelegunnerSpawnChance
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5996398154178918612, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: m_Name
@@ -27050,6 +27090,10 @@ PrefabInstance:
       propertyPath: skeletonSpawnChance
       value: 10
       objectReference: {fileID: 0}
+    - target: {fileID: 7886004147409593195, guid: 36c590aecd443a743aab40c70c88d4d2, type: 3}
+      propertyPath: skelegunnerSpawnChance
+      value: 3
+      objectReference: {fileID: 0}
     - target: {fileID: 8381790386420833704, guid: 36c590aecd443a743aab40c70c88d4d2, type: 3}
       propertyPath: m_Name
       value: GatedDoor
@@ -28825,6 +28869,10 @@ PrefabInstance:
     - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: skeletonSpawnChance
       value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5338405299845498391, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
+      propertyPath: skelegunnerSpawnChance
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5996398154178918612, guid: 84134e3fda1c9954191eed9e06e94000, type: 3}
       propertyPath: m_Name

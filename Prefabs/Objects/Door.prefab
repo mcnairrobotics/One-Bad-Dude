@@ -518,9 +518,11 @@ MonoBehaviour:
   gunnerToSpawn: {fileID: 208472417100832379, guid: b21076a4af5857743a3f51a0273adf18, type: 3}
   cyclopsToSpawn: {fileID: 7036438786164025298, guid: 9af3abb6d8ddecc479ef5672b34d11ae, type: 3}
   skeletonToSpawn: {fileID: 7687369507370599774, guid: 282c6652ec9cb514da47868c893fd389, type: 3}
+  skelegunnerToSpawn: {fileID: 9213747684795302955, guid: e1aac98ae1b0abc4bbec62ffd5292329, type: 3}
   gunnerSpawnChance: 0
   cyclopsSpawnChance: 0
   skeletonSpawnChance: 0
+  skelegunnerSpawnChance: 0
   spawnDist: 8
   randomChanceToSpawn: 5
   spawnPoint: {fileID: 2892184039172170737}
