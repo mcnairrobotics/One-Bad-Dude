@@ -11,7 +11,7 @@ public class Enemy : MonoBehaviour
     public float moveSpeed = 2f;
     public float changeDirectionTime = 2f;
     [SerializeField, Range(0f, 1f)] private float painRecoilScale = 0.65f;
-    [SerializeField, Min(0.1f)] private float lungeSpeed = 12f;
+    [SerializeField] private float lungeSpeed = 12f;
 
     [Header("Detection Settings")]
     public float visionRange = 8f;
@@ -70,13 +70,13 @@ public class Enemy : MonoBehaviour
         player = GameObject.FindGameObjectWithTag("Player").transform;
         PickRandomDirection();
         if(PlayerPrefs.GetInt("Difficulty") != 0 && health < 6)
-            health *= Random.Range(1, 3);
-        else if(PlayerPrefs.GetInt("Difficulty") == 1)
+            health += Random.Range(0, 2);//enemies have random extra 1 health on med/hard
+        else if(PlayerPrefs.GetInt("Difficulty") == 1)//bosses on med get 3/2 health
         {
             health *= 3;
             health /= 2;
         }
-        else if(PlayerPrefs.GetInt("Difficulty") == 2)
+        else if(PlayerPrefs.GetInt("Difficulty") == 2)//bosses on hard get double health
         {
             health *= 2;
         }

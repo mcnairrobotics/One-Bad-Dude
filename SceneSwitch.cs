@@ -25,6 +25,7 @@ public class SceneSwitch : MonoBehaviour
     private GameObject continuePromptPanel;
     private float normalAnimationSpeed;
     private int pauseFrame = -1;
+    private SharedGameMenu sharedMenu;
 
     void OnEnable()
     {
@@ -38,12 +39,20 @@ public class SceneSwitch : MonoBehaviour
             return;
 
         normalAnimationSpeed = cutsceneAnimator.speed;
+        RefreshCutsceneBindings();
+        SetContinuePromptVisible(false);
+    }
+
+    private void RefreshCutsceneBindings()
+    {
+        fireAction?.Dispose();
+        reloadAction?.Dispose();
         var actions = cutsceneInput != null ? cutsceneInput : InputSystem.actions;
+        SharedGameMenu.LoadBindings(actions);
         fireAction = actions?.FindAction("Player/Fire")?.Clone();
         reloadAction = actions?.FindAction("Player/Reload")?.Clone();
         fireAction?.Enable();
         reloadAction?.Enable();
-        SetContinuePromptVisible(false);
     }
 
     void OnDisable()
@@ -116,11 +125,23 @@ public class SceneSwitch : MonoBehaviour
 #endif
     void Start()
     {
+        if (TryGetComponent<PlayerMovement2D>(out _) || TryGetComponent<BikeController>(out _))
+        {
+            sharedMenu = gameObject.AddComponent<SharedGameMenu>();
+            sharedMenu.ConfigureGameplay(GetComponent<PlayerInput>()?.actions ?? cutsceneInput);
+        }
         UpdateText();
         difficulty = PlayerPrefs.GetInt("Difficulty", 1);
         if(difficultyText != null)
             difficultyText.text = diffNames[difficulty];
         LoadSettings();
+    }
+
+    public void OpenSharedOptions(GameObject titleMenu)
+    {
+        if (sharedMenu == null)
+            sharedMenu = gameObject.AddComponent<SharedGameMenu>();
+        sharedMenu.OpenTitleOptions(titleMenu, cutsceneInput, RefreshCutsceneBindings);
     }
     public void UpdateLanguage(int languageNum)
     {
@@ -171,7 +192,7 @@ public class SceneSwitch : MonoBehaviour
     }
     void Update()
     {
-        if (pauseObject != null && Input.GetKeyDown(KeyCode.Escape))
+        if (sharedMenu == null && pauseObject != null && Input.GetKeyDown(KeyCode.Escape))
             pause();
 
         if (cutsceneAnimator == null)
@@ -185,11 +206,11 @@ public class SceneSwitch : MonoBehaviour
             pauseFrame = -1;
             SetContinuePromptVisible(false);
         }*/
-        if (fireAction.IsPressed())
+        if (SharedGameMenu.CutsceneSpeedControlsEnabled && fireAction?.IsPressed() == true)
         {
             cutsceneAnimator.speed = normalAnimationSpeed * reloadSpeedMultiplier;
         }
-        else if(reloadAction.IsPressed())
+        else if (SharedGameMenu.CutsceneSpeedControlsEnabled && reloadAction?.IsPressed() == true)
         {
             cutsceneAnimator.speed = normalAnimationSpeed / reloadSpeedMultiplier;
         } else {

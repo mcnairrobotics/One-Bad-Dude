@@ -1,0 +1,855 @@
+fileFormatVersion: 2
+guid: a5f6303c491bbc24eb3dc2bd371d3c69
+TextureImporter:
+  internalIDToNameTable: []
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 0
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: SkelegunnerBloody_0
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 2264
+        width: 302
+        height: 736
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cbf51d08869671d4d8e2e50544694d0f
+      internalID: -385077631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_1
+      rect:
+        serializedVersion: 2
+        x: 383
+        y: 2259
+        width: 304
+        height: 729
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 5176b822612e31749b32d9f8749d1dee
+      internalID: -1567279555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_3
+      rect:
+        serializedVersion: 2
+        x: 734
+        y: 2268
+        width: 317
+        height: 727
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: a89e7cd46e10b5a46b6e0609116985f8
+      internalID: 2008826795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_4
+      rect:
+        serializedVersion: 2
+        x: 1140
+        y: 2268
+        width: 321
+        height: 723
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d5a6023a4dcc5634caf5298928c044b4
+      internalID: -1897826333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_7
+      rect:
+        serializedVersion: 2
+        x: 1494
+        y: 2272
+        width: 298
+        height: 713
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4111809a0712d914984d854cbd9a277c
+      internalID: -1897649966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_9
+      rect:
+        serializedVersion: 2
+        x: 1824
+        y: 2268
+        width: 297
+        height: 727
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e666cc659c1a1ad44ac57ac5cc0c3622
+      internalID: 915100615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_11
+      rect:
+        serializedVersion: 2
+        x: 2217
+        y: 2270
+        width: 324
+        height: 726
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ac1a332e236b7ea45835681d1d741210
+      internalID: -56872992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_13
+      rect:
+        serializedVersion: 2
+        x: 2578
+        y: 2264
+        width: 330
+        height: 736
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b1ccd585dad22134f95299d002239ab0
+      internalID: -1499771151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1537
+        width: 319
+        height: 705
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8cb2a341b45b4604380f0d8a12ef38bd
+      internalID: 800912661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_15
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 1555
+        width: 372
+        height: 701
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 29a3a5ffcce5de644a1effb3f236bab8
+      internalID: -719990675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_16
+      rect:
+        serializedVersion: 2
+        x: 729
+        y: 1643
+        width: 397
+        height: 621
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 1f15f614399795a41a4623399fe3133c
+      internalID: 1406834674
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_18
+      rect:
+        serializedVersion: 2
+        x: 1248
+        y: 1737
+        width: 396
+        height: 519
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 64d1e1cda2f3fbe4196272ce7fde2bc1
+      internalID: 1273791094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_19
+      rect:
+        serializedVersion: 2
+        x: 1692
+        y: 1739
+        width: 390
+        height: 472
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3b482c7923bf510429084f9f73a0c6b2
+      internalID: -1868124832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_20
+      rect:
+        serializedVersion: 2
+        x: 2109
+        y: 1739
+        width: 398
+        height: 498
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3866a97a31a64c54e98ff48bccedb038
+      internalID: 1430803006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_21
+      rect:
+        serializedVersion: 2
+        x: 2547
+        y: 1764
+        width: 396
+        height: 490
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: edf77b7d11c553a458d29496ad196a83
+      internalID: -1164998836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 950
+        width: 349
+        height: 587
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 35d165d4b65d5914b8afcf178b80f6f3
+      internalID: -1939048125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_25
+      rect:
+        serializedVersion: 2
+        x: 456
+        y: 1053
+        width: 630
+        height: 484
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7545153ee05655046b104ee3acbb0b3c
+      internalID: 1430470369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_26
+      rect:
+        serializedVersion: 2
+        x: 1124
+        y: 963
+        width: 354
+        height: 767
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a0134a7ddafd4240b5f7a9205607a0e
+      internalID: 1534319825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_27
+      rect:
+        serializedVersion: 2
+        x: 1516
+        y: 961
+        width: 362
+        height: 771
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7725ece5a3095b94c9240c6dd830972b
+      internalID: 327836000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_28
+      rect:
+        serializedVersion: 2
+        x: 1904
+        y: 957
+        width: 355
+        height: 774
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d98c142675761646b53b4fadef29e5f
+      internalID: 1913468769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_29
+      rect:
+        serializedVersion: 2
+        x: 2260
+        y: 961
+        width: 356
+        height: 777
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b0e8708b3a2349f44a388c251b5526bf
+      internalID: 148105353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_30
+      rect:
+        serializedVersion: 2
+        x: 2615
+        y: 957
+        width: 359
+        height: 769
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 304ebd0ef9d06b24ca64af4e6a3f8ace
+      internalID: -659680446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_31
+      rect:
+        serializedVersion: 2
+        x: 349
+        y: 528
+        width: 410
+        height: 489
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9b95160e2ee4529408084a67e54f92d0
+      internalID: -220499903
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_32
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 348
+        width: 694
+        height: 460
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 85fe498c12c2f074097ccc66bfac7ccc
+      internalID: 685304810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_33
+      rect:
+        serializedVersion: 2
+        x: 1480
+        y: 20
+        width: 386
+        height: 800
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0c4bf969c34d8cf49a6bd2d4ab12bc99
+      internalID: -269396965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_34
+      rect:
+        serializedVersion: 2
+        x: 1895
+        y: 10
+        width: 340
+        height: 790
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 31eea41e1938ab94c952f693cb581f0a
+      internalID: 1552289590
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_35
+      rect:
+        serializedVersion: 2
+        x: 2264
+        y: 0
+        width: 352
+        height: 820
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9c0f3d85d476bd4386ca1cebf410666
+      internalID: 1654979039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_36
+      rect:
+        serializedVersion: 2
+        x: 2662
+        y: 0
+        width: 337
+        height: 808
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 133874a1e876c45499a45a47e7e0b919
+      internalID: 1000749576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_37
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2
+        width: 641
+        height: 491
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 9cc18d8134e5f564bba399ecf13b680e
+      internalID: 1275764382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: SkelegunnerBloody_38
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 0
+        width: 720
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7cc4c8f28e126954a94740cde5cef1e4
+      internalID: -2108280649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 3837021757c594d4580a14cb71ad7689
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      SkelegunnerBloody_0: -385077631
+      SkelegunnerBloody_1: -1567279555
+      SkelegunnerBloody_10: 922710242
+      SkelegunnerBloody_11: -56872992
+      SkelegunnerBloody_12: -908335874
+      SkelegunnerBloody_13: -1499771151
+      SkelegunnerBloody_14: 800912661
+      SkelegunnerBloody_15: -719990675
+      SkelegunnerBloody_16: 1406834674
+      SkelegunnerBloody_17: 1697423321
+      SkelegunnerBloody_18: 1273791094
+      SkelegunnerBloody_19: -1868124832
+      SkelegunnerBloody_2: -1911963546
+      SkelegunnerBloody_20: 1430803006
+      SkelegunnerBloody_21: -1164998836
+      SkelegunnerBloody_22: -1670758206
+      SkelegunnerBloody_23: -1636407355
+      SkelegunnerBloody_24: -1939048125
+      SkelegunnerBloody_25: 1430470369
+      SkelegunnerBloody_26: 1534319825
+      SkelegunnerBloody_27: 327836000
+      SkelegunnerBloody_28: 1913468769
+      SkelegunnerBloody_29: 148105353
+      SkelegunnerBloody_3: 2008826795
+      SkelegunnerBloody_30: -659680446
+      SkelegunnerBloody_31: -220499903
+      SkelegunnerBloody_32: 685304810
+      SkelegunnerBloody_33: -269396965
+      SkelegunnerBloody_34: 1552289590
+      SkelegunnerBloody_35: 1654979039
+      SkelegunnerBloody_36: 1000749576
+      SkelegunnerBloody_37: 1275764382
+      SkelegunnerBloody_38: -2108280649
+      SkelegunnerBloody_4: -1897826333
+      SkelegunnerBloody_5: -1703224979
+      SkelegunnerBloody_6: 688993797
+      SkelegunnerBloody_7: -1897649966
+      SkelegunnerBloody_8: 1798350477
+      SkelegunnerBloody_9: 915100615
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

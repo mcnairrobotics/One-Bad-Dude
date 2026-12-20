@@ -5,8 +5,10 @@ public class Door : MonoBehaviour
     public GameObject thugToSpawn;
     public GameObject gunnerToSpawn;
     public GameObject cyclopsToSpawn;
+    public GameObject skeletonToSpawn;
     public int gunnerSpawnChance;
     public int cyclopsSpawnChance;
+    public int skeletonSpawnChance;
     private Transform player;
     public float spawnDist;
     public int randomChanceToSpawn = 5;
@@ -43,6 +45,8 @@ public class Door : MonoBehaviour
         {
             if (Random.Range(0, 10) < cyclopsSpawnChance)
                 anim.Play("DoorCyclops");
+            else if (Random.Range(0, 10) < skeletonSpawnChance)
+                anim.Play("DoorSkeleton");
             else if (Random.Range(0,10) < gunnerSpawnChance)
                 anim.Play("DoorGunner");
             else
@@ -105,6 +109,8 @@ public class Door : MonoBehaviour
             Instantiate(gunnerToSpawn, spawnPoint.position, spawnPoint.rotation);
         if (type == 2)
             Instantiate(cyclopsToSpawn, spawnPoint.position, spawnPoint.rotation);
+        if (type == 3)
+            Instantiate(skeletonToSpawn, spawnPoint.position, spawnPoint.rotation);
         if (type == -1)
         {
             playerInDoor = false;

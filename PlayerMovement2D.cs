@@ -126,6 +126,7 @@ public class PlayerMovement2D : MonoBehaviour
         clipAmmo = clipSize;
         flash.SetActive(true);
         playerCollider = GetComponent<Collider2D>();
+        signText.clearText();
     }
     public void PlayClip(int clipNum)
     {
@@ -159,6 +160,13 @@ public class PlayerMovement2D : MonoBehaviour
 
     void Update()
     {
+        if (SharedGameMenu.BlocksGameplay)
+        {
+            input.ConsumeFire();
+            input.ClearFrameInput();
+            return;
+        }
+
         if (dialogue == null)
             dialogue = new DialogueSession(this, dialogueViewPrefab);
 

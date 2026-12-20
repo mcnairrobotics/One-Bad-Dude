@@ -18,7 +18,8 @@ public class LocalizedText : MonoBehaviour
 
     void Start()
     {
-        UpdateText();
+        if(localizationKey != "")
+            UpdateText();
     }
     private void OnEnable()
     {
@@ -32,10 +33,9 @@ public class LocalizedText : MonoBehaviour
 
         text.text =
             LocalizationManager.Instance.GetText(localizationKey);
-        if (LocalizationManager.Instance.currentLanguage != 0)
-        {
-            text.fontSize = originalFontSize / 1.3f;
-        }
+        text.fontSize = LocalizationManager.Instance.currentLanguage == LocalizationManager.Language.English
+            ? originalFontSize
+            : originalFontSize / 1.3f;
     }
     public void updateKey(string newKey)
     {

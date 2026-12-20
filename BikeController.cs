@@ -66,6 +66,13 @@ public class BikeController : MonoBehaviour
 
     void Update()
     {
+        if (SharedGameMenu.BlocksGameplay)
+        {
+            input.ConsumeFire();
+            input.ClearFrameInput();
+            return;
+        }
+
         for (int i = 0; i < healthIcons.Length; i++)
         {
             if (health > i)

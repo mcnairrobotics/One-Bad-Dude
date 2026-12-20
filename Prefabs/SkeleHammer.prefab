@@ -202,7 +202,7 @@ AudioSource:
   Priority: 128
   DopplerLevel: 1
   MinDistance: 1
-  MaxDistance: 7
+  MaxDistance: 30
   Pan2D: 0
   rolloffMode: 1
   BypassEffects: 0
@@ -600,7 +600,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 13.74, y: 4.64, z: 0}
-  m_LocalScale: {x: 1.04, y: 1.04, z: 1.04}
+  m_LocalScale: {x: 1.08, y: 1.08, z: 1.08}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 5002946761213437589}
@@ -777,6 +777,8 @@ MonoBehaviour:
   dead: 0
   moveSpeed: 5
   changeDirectionTime: 2
+  painRecoilScale: 0.65
+  lungeSpeed: 12
   visionRange: 15
   yVisionRange: 2
   playerLayer:
