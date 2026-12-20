@@ -266,7 +266,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: targetSize
-    path: Square
+    path: Cam Size volume
     classID: 114
     script: {fileID: 11500000, guid: 3026dab9de649b246b9ddda9028d51db, type: 3}
     flags: 0
@@ -288,7 +288,7 @@ AnimationClip:
       isIntCurve: 0
       isSerializeReferenceCurve: 0
     - serializedVersion: 2
-      path: 3394203039
+      path: 3131325326
       attribute: 3582570587
       script: {fileID: 11500000, guid: 3026dab9de649b246b9ddda9028d51db, type: 3}
       typeID: 114
@@ -758,7 +758,7 @@ AnimationClip:
       m_PostInfinity: 2
       m_RotationOrder: 4
     attribute: targetSize
-    path: Square
+    path: Cam Size volume
     classID: 114
     script: {fileID: 11500000, guid: 3026dab9de649b246b9ddda9028d51db, type: 3}
     flags: 0
