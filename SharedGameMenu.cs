@@ -178,16 +178,22 @@ public sealed class SharedGameMenu : MonoBehaviour
                 first = AddButton("Controls", 144, () => Show(Page.Controls), -128, 242);
                 AddButton("Credits", 144, () => Show(Page.Credits), 128, 242);
                 AddButton("Language  ·  " + Languages[LanguageIndex], 91, () => Show(Page.Languages));
-                AddVolume();
+                AddSlider("Volume", 48, 0f, 1f, PlayerPrefs.GetFloat("Vol", 1f), value =>
+                {
+                    AudioListener.volume = value;
+                    PlayerPrefs.SetFloat("Vol", value);
+                });
+                AddSlider("Brightness", 7, GameBrightness.Minimum, GameBrightness.Maximum,
+                    GameBrightness.Value, GameBrightness.Set);
                 Button difficulty = null;
-                difficulty = AddButton("Difficulty  ·  " + DifficultyName(), -26, () =>
+                difficulty = AddButton("Difficulty  ·  " + DifficultyName(), -43, () =>
                 {
                     PlayerPrefs.SetInt("Difficulty", (PlayerPrefs.GetInt("Difficulty", 1) + 1) % 3);
                     PlayerPrefs.Save();
                     difficulty.GetComponentInChildren<TMP_Text>().text = "Difficulty  ·  " + DifficultyName();
                 });
                 Button cutsceneSpeed = null;
-                cutsceneSpeed = AddButton(CutsceneSpeedLabel(), -79, () =>
+                cutsceneSpeed = AddButton(CutsceneSpeedLabel(), -96, () =>
                 {
                     PlayerPrefs.SetInt(CutsceneSpeedKey, CutsceneSpeedControlsEnabled ? 0 : 1);
                     PlayerPrefs.Save();
@@ -341,10 +347,10 @@ public sealed class SharedGameMenu : MonoBehaviour
         return value == 0 ? "Easy" : value == 1 ? "Medium" : "Hard";
     }
 
-    private void AddVolume()
+    private void AddSlider(string caption, float y, float min, float max, float initialValue, Action<float> apply)
     {
-        var label = Label("", new Vector2(-152, 35), new Vector2(180, 40), 21, Color.white);
-        var track = Rect("Volume", content, new Vector2(290, 30), new Vector2(92, 35));
+        var label = Label("", new Vector2(-152, y), new Vector2(180, 40), 21, Color.white);
+        var track = Rect(caption, content, new Vector2(290, 30), new Vector2(92, y));
         track.gameObject.AddComponent<Image>().color = new Color32(52, 39, 58, 255);
         var handleArea = Rect("Handle Area", track, Vector2.zero, Vector2.zero);
         Stretch(handleArea);
@@ -354,15 +360,16 @@ public sealed class SharedGameMenu : MonoBehaviour
         var handleImage = handle.gameObject.AddComponent<Image>();
         handleImage.color = Gold;
         var slider = track.gameObject.AddComponent<Slider>();
+        slider.minValue = min;
+        slider.maxValue = max;
         slider.handleRect = handle;
         slider.targetGraphic = handleImage;
-        slider.SetValueWithoutNotify(PlayerPrefs.GetFloat("Vol", 1f));
-        label.text = $"Volume  {slider.value:P0}";
+        slider.SetValueWithoutNotify(initialValue);
+        label.text = $"{caption}  {slider.value:P0}";
         slider.onValueChanged.AddListener(value =>
         {
-            AudioListener.volume = value;
-            PlayerPrefs.SetFloat("Vol", value);
-            label.text = $"Volume  {value:P0}";
+            apply(value);
+            label.text = $"{caption}  {value:P0}";
         });
     }
 

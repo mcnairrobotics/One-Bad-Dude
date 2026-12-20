@@ -13,6 +13,11 @@ public class Enemy : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float painRecoilScale = 0.65f;
     [SerializeField] private float lungeSpeed = 12f;
 
+    [Header("Step Assist")]
+    [Min(0f)] public float maxStepHeight = 1.2f;
+    [Min(0f)] public float stepProbeForward = 0.08f;
+    [Min(0f)] public float stepSkin = 0.02f;
+
     [Header("Detection Settings")]
     public float visionRange = 8f;
     public float yVisionRange = 2f;
@@ -30,6 +35,7 @@ public class Enemy : MonoBehaviour
     public LayerMask groundLayer;
     private bool isGrounded;
     private Rigidbody2D rb;
+    private Collider2D movementCollider;
     private Vector2 moveDirection;
     private Transform player;
     private float nextDirectionChangeTime;
@@ -57,6 +63,7 @@ public class Enemy : MonoBehaviour
     private float lungeRemaining;
     private float lungeDirection;
     private bool lunging;
+    public bool screwClearance = false;
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -65,6 +72,14 @@ public class Enemy : MonoBehaviour
         anim = gameObject.GetComponent<Animator>();
         audio = gameObject.GetComponent<AudioSource>();
         rb = GetComponent<Rigidbody2D>();
+        foreach (var shape in GetComponents<Collider2D>())
+        {
+            if (!shape.isTrigger)
+            {
+                movementCollider = shape;
+                break;
+            }
+        }
         wallFilter.SetLayerMask(obstacleLayer | LayerMask.GetMask("SolidGround"));
         wallFilter.useTriggers = false;
         player = GameObject.FindGameObjectWithTag("Player").transform;
@@ -161,7 +176,12 @@ public class Enemy : MonoBehaviour
     private void FixedUpdate()
     {
         if (!lunging)
+        {
+            if (!dead && isGrounded && !IsRecoiling())
+                SmallStepAssist.TryStep(rb, movementCollider, rb.linearVelocity.x, groundLayer | obstacleLayer,
+                    maxStepHeight, stepProbeForward, stepSkin);
             return;
+        }
 
         float travel = Mathf.Min(lungeRemaining, lungeSpeed * Time.fixedDeltaTime);
         if (travel <= 0.001f)
@@ -261,7 +281,7 @@ public class Enemy : MonoBehaviour
 
     void ShootAtPlayer()
     {
-        if (dead || IsRecoiling() || bulletPrefab == null)//|| !HasMuzzleClearance()
+        if (dead || (IsRecoiling() && !screwClearance) || bulletPrefab == null)//|| !HasMuzzleClearance()
             return;
 
         audio.PlayOneShot(clips[0]);
@@ -269,7 +289,7 @@ public class Enemy : MonoBehaviour
         Vector3 scale = bullet.transform.localScale;
         scale.x *= transform.localScale.x;
         bullet.transform.localScale = scale;
-        if(!HasMuzzleClearance())
+        if(!screwClearance && !HasMuzzleClearance())
         {
             bullet.GetComponent<Bullet>().failOnStart = true;
         }

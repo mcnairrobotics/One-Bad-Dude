@@ -458,74 +458,8 @@ void FixedUpdate()
 }
     private void TryStepUp(float direction)
     {
-        if (!isGrounded || direction == 0 || playerCollider == null)
-            return;
-
-        Bounds bounds = playerCollider.bounds;
-
-        // Position just beyond the player's feet.
-        float probeX = bounds.center.x +
-                       direction * (bounds.extents.x + stepProbeForward);
-
-        Vector2 rayOrigin = new Vector2(
-            probeX,
-            bounds.min.y + maxStepHeight + stepSkin
-        );
-
-        float rayDistance = maxStepHeight + stepSkin * 2f;
-
-        LayerMask stepLayers = groundLayer | groundLayerSolid;
-
-        RaycastHit2D hit = Physics2D.Raycast(
-            rayOrigin,
-            Vector2.down,
-            rayDistance,
-            stepLayers
-        );
-
-        // Visualize the detection ray.
-        Debug.DrawRay(
-            rayOrigin,
-            Vector2.down * rayDistance,
-            hit.collider ? Color.green : Color.red
-        );
-
-        if (!hit.collider)
-            return;
-
-        float stepHeight = hit.point.y - bounds.min.y;
-
-        // Ignore surfaces that are not small upward steps.
-        if (stepHeight <= stepSkin || stepHeight > maxStepHeight)
-            return;
-
-        // Check space above the new position.
-        Vector2 newCenter = (Vector2)bounds.center +
-                            Vector2.up * stepHeight;
-
-        Vector2 checkSize = new Vector2(
-            bounds.size.x - stepSkin * 2f,
-            bounds.size.y - stepSkin * 2f
-        );
-
-        Collider2D[] overlaps = Physics2D.OverlapBoxAll(
-            newCenter,
-            checkSize,
-            0f,
-            stepLayers
-        );
-
-        foreach (Collider2D col in overlaps)
-        {
-            if (col != playerCollider &&
-                col != hit.collider &&
-                !col.isTrigger)
-            {
-                return;
-            }
-        }
-
-        rb.position += Vector2.up * stepHeight;
+        SmallStepAssist.TryStep(rb, playerCollider, direction * Mathf.Abs(moveInput * moveSpeed),
+            groundLayer | groundLayerSolid, maxStepHeight, stepProbeForward, stepSkin);
     }
 
     private void OnDrawGizmos()
