@@ -109,10 +109,31 @@ public class PlayerMovement2D : MonoBehaviour
     public float maxStepHeight = 0.25f;
     public float stepProbeForward = 0.08f;
     public float stepSkin = 0.02f;
+    [Header("Vault")]
+    [SerializeField, Min(0f)] private float maxVaultHeight = 3.5f;
+    [SerializeField, Min(0.01f)] private float vaultReach = 0.45f;
+    [SerializeField, Min(0.05f)] private float vaultDuration = 0.333f;
+    private static readonly int VaultAnimation = Animator.StringToHash("Base Layer.VaultOver");
+    private readonly RaycastHit2D[] vaultHits = new RaycastHit2D[16];
+    private Collider2D vaultObstacle;
+    private bool vaulting;
+    private float vaultElapsed;
+    private float gravityBeforeVault;
+    private RigidbodyInterpolation2D interpolationBeforeVault;
+    private Vector2 vaultStart;
+    private Vector2 vaultEnd;
+    private Vector2 vaultBodyOffset;
+    private Vector2 vaultBodySize;
+    private Vector2 vaultStandingOffset;
+    private Vector2 vaultStandingSize;
+    private Vector2 vaultSafePosition;
+    private readonly Collider2D[] vaultOverlaps = new Collider2D[16];
+    private ContactFilter2D vaultFilter;
     public bool dynamicallyMovingX = false;
     public Image magicIcon;
 
     private Collider2D playerCollider;
+    private readonly AirborneUnstick airborneUnstick = new AirborneUnstick();
     private Enemy grabber;
     private RigidbodyConstraints2D constraintsBeforeGrab;
     private TMP_Text grabPrompt;
@@ -180,6 +201,13 @@ public class PlayerMovement2D : MonoBehaviour
             return;
         }
 
+        if (vaulting)
+        {
+            input.ConsumeFire();
+            input.ClearFrameInput();
+            return;
+        }
+
         if (grabber != null)
         {
             grabPressesRemaining -= (input.FirePressed ? 1 : 0) + (input.JumpPressed ? 1 : 0) +
@@ -234,6 +262,14 @@ public class PlayerMovement2D : MonoBehaviour
         // Ground check
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         cantDrop = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayerSolid);
+        if ((input.JumpHeld || input.JumpPressed) && canMove && upDownInput >= 0f &&
+            Mathf.Abs(moveInput) >= 0.75f && TryBeginVault(Mathf.Sign(moveInput)))
+        {
+            input.ConsumeFire();
+            input.ClearFrameInput();
+            return;
+        }
+
         // Jump
         if(input.FireHeld && machinegunMode && waitTillNextFire == false)
         {
@@ -398,6 +434,7 @@ public class PlayerMovement2D : MonoBehaviour
 
     private void OnDisable()
     {
+        EndVault(false);
         if (grabber != null)
             grabber.EndGrab();
         magicWheel?.Close();
@@ -407,7 +444,7 @@ public class PlayerMovement2D : MonoBehaviour
 
     internal bool TryBeginGrab(Enemy enemy, int presses, float liftHeight)
     {
-        if (grabber != null || dead || dynamicallyMovingX || !isActiveAndEnabled ||
+        if (grabber != null || vaulting || dead || dynamicallyMovingX || !isActiveAndEnabled ||
             SharedGameMenu.BlocksGameplay || rb == null || input == null)
             return false;
 
@@ -524,18 +561,32 @@ public class PlayerMovement2D : MonoBehaviour
     }
 void FixedUpdate()
 {
+    if (vaulting)
+    {
+        if (dead || dynamicallyMovingX)
+            EndVault(false);
+        else
+            MoveVault();
+        return;
+    }
+
     if (grabber != null)
     {
+        airborneUnstick.Reset();
         LiftDuringGrab();
         return;
     }
-    if (dead) return;
-    if (dynamicallyMovingX) return;
+    if (dead || dynamicallyMovingX)
+    {
+        airborneUnstick.Reset();
+        return;
+    }
     if (!canMove)
         moveInput = 0;
 
     if (isGrounded)
     {
+        airborneUnstick.Reset();
         if (upDownInput >= 0 &&
             !(animator.GetCurrentAnimatorStateInfo(0).IsName("Duck") ||
               animator.GetCurrentAnimatorStateInfo(0).IsName("DuckShoot") ||
@@ -553,6 +604,9 @@ void FixedUpdate()
     }
     else
     {
+        if (airborneUnstick.TryPush(rb, playerCollider, groundLayer | groundLayerSolid))
+            return;
+
         // Reduced air control.
         float targetXVel = moveInput * moveSpeed;
 
@@ -572,6 +626,173 @@ void FixedUpdate()
     {
         SmallStepAssist.TryStep(rb, playerCollider, direction * Mathf.Abs(moveInput * moveSpeed),
             groundLayer | groundLayerSolid, maxStepHeight, stepProbeForward, stepSkin);
+    }
+
+    private bool TryBeginVault(float direction)
+    {
+        if (maxVaultHeight <= maxStepHeight || playerCollider == null || !playerCollider.enabled ||
+            !animator.HasState(0, VaultAnimation))
+            return false;
+
+        Bounds bounds = playerCollider.bounds;
+        float feet = bounds.min.y;
+        float edge = bounds.center.x + bounds.extents.x * direction;
+        Vector2 forward = Vector2.right * direction;
+        vaultFilter = new ContactFilter2D { useTriggers = false };
+        vaultFilter.SetLayerMask(groundLayer | groundLayerSolid);
+        var floor = vaultFilter;
+        floor.SetNormalAngle(50f, 130f);
+        const float airReachBelowFeet = 0.6f;
+        float minimumHeight = isGrounded ? maxStepHeight + 0.025f : -airReachBelowFeet;
+        var probe = new Vector2(edge + direction * vaultReach, feet + maxVaultHeight + 0.05f);
+        if (Physics2D.Raycast(probe, Vector2.down, floor, vaultHits,
+                maxVaultHeight + 0.05f - minimumHeight) == 0)
+            return false;
+
+        float height = vaultHits[0].point.y - feet;
+        if (height < minimumHeight || height > maxVaultHeight)
+            return false;
+
+        vaultObstacle = vaultHits[0].collider;
+        if (!isGrounded && Physics2D.Raycast(new Vector2(bounds.center.x, feet + 0.04f),
+                Vector2.down, floor, vaultHits, airReachBelowFeet + 0.04f) > 0 &&
+            vaultHits[0].collider == vaultObstacle)
+            return false;
+        Vector2 lift = Vector2.up * (height + 0.12f);
+        Vector2 cross = forward * (bounds.extents.x + vaultReach);
+        vaultStandingOffset = (Vector2)bounds.center - rb.position;
+        vaultStandingSize = new Vector2(Mathf.Max(0.01f, bounds.size.x - 0.06f),
+            Mathf.Max(0.01f, bounds.size.y - 0.06f));
+        // Approximate the tucked VaultOver pose while the real collider is disabled.
+        vaultBodySize = new Vector2(vaultStandingSize.x, vaultStandingSize.y * 0.42f);
+        vaultBodyOffset = vaultStandingOffset + Vector2.up * (vaultStandingSize.y - vaultBodySize.y) * 0.4f;
+        vaultStart = rb.position;
+        vaultEnd = vaultStart + lift + cross;
+        vaultSafePosition = vaultStart;
+        if (!VaultStandingPositionClear(vaultEnd))
+            return false;
+
+        Vector2 previous = vaultStart;
+        int steps = Mathf.Max(1, Mathf.CeilToInt(vaultDuration / Time.fixedDeltaTime));
+        for (int step = 1; step <= steps; step++)
+        {
+            Vector2 next = VaultPosition(Mathf.Min(1f, step * Time.fixedDeltaTime / vaultDuration));
+            if (VaultPathBlocked(previous, next - previous))
+                return false;
+            previous = next;
+        }
+
+        if ((direction > 0f) != facingRight)
+            Flip();
+        vaultElapsed = 0f;
+        gravityBeforeVault = rb.gravityScale;
+        interpolationBeforeVault = rb.interpolation;
+        rb.gravityScale = 0f;
+        rb.interpolation = RigidbodyInterpolation2D.Interpolate;
+        rb.linearVelocity = Vector2.zero;
+        playerCollider.enabled = false;
+        vaulting = true;
+        airborneUnstick.Reset();
+        animator.Play(VaultAnimation, 0, 0f);
+        return true;
+    }
+
+    private bool VaultPathBlocked(Vector2 position, Vector2 displacement)
+    {
+        float distance = displacement.magnitude;
+        if (distance <= 0f)
+            return false;
+
+        int count = Physics2D.BoxCast(position + vaultBodyOffset, vaultBodySize, 0f,
+            displacement / distance, vaultFilter, vaultHits, distance);
+        for (int i = 0; i < count; i++)
+        {
+            RaycastHit2D hit = vaultHits[i];
+            if (hit.collider != vaultObstacle && BlocksVaultMotion(hit, displacement))
+                return true;
+        }
+        return false;
+    }
+
+    private bool BlocksVaultMotion(RaycastHit2D hit, Vector2 displacement)
+    {
+        if (!TryGetOneWayEffector(hit.collider, out var effector))
+            return true;
+
+        Vector2 up = Quaternion.Euler(0f, 0f, effector.rotationalOffset) * effector.transform.up;
+        float minDot = Mathf.Cos(effector.surfaceArc * 0.5f * Mathf.Deg2Rad);
+        return Vector2.Dot(displacement, up) < 0f && Vector2.Dot(hit.normal, up) >= minDot;
+    }
+
+    private bool TryGetOneWayEffector(Collider2D collider, out PlatformEffector2D effector)
+    {
+        effector = null;
+        return collider.usedByEffector && collider.TryGetComponent(out effector) &&
+            effector.isActiveAndEnabled && effector.useOneWay &&
+            (!effector.useColliderMask || (effector.colliderMask & (1 << playerCollider.gameObject.layer)) != 0);
+    }
+
+    private void MoveVault()
+    {
+        if (VaultStandingPositionClear(rb.position))
+            vaultSafePosition = rb.position;
+
+        // Let the final MovePosition reach its target before restoring collisions.
+        if (vaultElapsed >= vaultDuration)
+        {
+            bool landed = VaultStandingPositionClear(rb.position);
+            EndVault(true);
+            if (landed)
+                rb.linearVelocity = new Vector2(input.Move.x * moveSpeed, 0f);
+            return;
+        }
+
+        vaultElapsed = Mathf.Min(vaultDuration, vaultElapsed + Time.fixedDeltaTime);
+        Vector2 next = VaultPosition(vaultElapsed / vaultDuration);
+        if (VaultPathBlocked(rb.position, next - rb.position))
+        {
+            EndVault(true);
+            return;
+        }
+
+        rb.MovePosition(next);
+    }
+
+    private Vector2 VaultPosition(float progress)
+    {
+        float across = Mathf.SmoothStep(0f, 1f, progress);
+        float arcHeight = 0.15f + Mathf.Max(0f, vaultEnd.y - vaultStart.y) * 0.12f;
+        float arc = 4f * arcHeight * progress * (1f - progress);
+        return new Vector2(Mathf.Lerp(vaultStart.x, vaultEnd.x, across),
+            Mathf.Lerp(vaultStart.y, vaultEnd.y, progress) + arc);
+    }
+
+    private bool VaultStandingPositionClear(Vector2 position)
+    {
+        int count = Physics2D.OverlapBox(position + vaultStandingOffset, vaultStandingSize, 0f,
+            vaultFilter, vaultOverlaps);
+        for (int i = 0; i < count; i++)
+            if (!TryGetOneWayEffector(vaultOverlaps[i], out _))
+                return false;
+        return true;
+    }
+
+    private void EndVault(bool returnToIdle)
+    {
+        if (!vaulting)
+            return;
+
+        vaulting = false;
+        vaultObstacle = null;
+        rb.gravityScale = gravityBeforeVault;
+        rb.interpolation = interpolationBeforeVault;
+        rb.linearVelocity = Vector2.zero;
+        if (!VaultStandingPositionClear(rb.position))
+            rb.position = vaultSafePosition;
+        if (playerCollider != null)
+            playerCollider.enabled = true;
+        if (returnToIdle && animator.HasState(0, IdleAnimation))
+            animator.Play(IdleAnimation, 0, 0f);
     }
 
     private void LiftDuringGrab()
@@ -657,7 +878,10 @@ void FixedUpdate()
     public void takeDmg()
     {
         if(canBeHit && !Invulnerable)
+        {
+            EndVault(false);
             StartCoroutine("takeDamage");
+        }
     }
     IEnumerator takeDamage()
     {

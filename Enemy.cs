@@ -36,6 +36,7 @@ public class Enemy : MonoBehaviour
     private bool isGrounded;
     private Rigidbody2D rb;
     private Collider2D movementCollider;
+    private readonly AirborneUnstick airborneUnstick = new AirborneUnstick();
     private Vector2 moveDirection;
     private Transform player;
     private float nextDirectionChangeTime;
@@ -216,12 +217,20 @@ public class Enemy : MonoBehaviour
 
     private void FixedUpdate()
     {
-        if (grabbedPlayer != null)
+        if (dead || grabbedPlayer != null || IsRecoiling())
+        {
+            airborneUnstick.Reset();
+            return;
+        }
+
+        if (lunging || isGrounded)
+            airborneUnstick.Reset();
+        else if (airborneUnstick.TryPush(rb, movementCollider, groundLayer | obstacleLayer))
             return;
 
         if (!lunging)
         {
-            if (!dead && isGrounded && !IsRecoiling())
+            if (isGrounded)
                 SmallStepAssist.TryStep(rb, movementCollider, rb.linearVelocity.x, groundLayer | obstacleLayer,
                     maxStepHeight, stepProbeForward, stepSkin);
             return;

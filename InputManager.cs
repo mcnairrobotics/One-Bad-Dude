@@ -7,6 +7,7 @@ public class InputManager : MonoBehaviour
     public Vector2 Look { get; private set; }
 
     public bool JumpPressed { get; private set; }
+    public bool JumpHeld { get; private set; }
     public bool FirePressed { get; private set; }
     public bool FireHeld { get; private set; }
     public bool ReloadPressed { get; private set; }
@@ -28,6 +29,7 @@ public class InputManager : MonoBehaviour
     // Jump
     public void OnJump(InputAction.CallbackContext context)
     {
+        JumpHeld = context.ReadValueAsButton();
         if (context.performed)
             JumpPressed = true;
     }
