@@ -58,6 +58,11 @@ public class BikeController : MonoBehaviour
         startingYpos = transform.position.y;
         startingScale = transform.localScale.y;
         clipAmmo = clipSize;
+        if (CampaignInventory.Enabled)
+        {
+            ammo = CampaignInventory.Ammo;
+            clipAmmo = Mathf.Min(clipSize, ammo);
+        }
     }
     void Start() {
         flash.SetActive(true);

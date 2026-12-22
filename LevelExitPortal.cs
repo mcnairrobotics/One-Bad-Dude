@@ -97,6 +97,7 @@ public sealed class LevelExitPortal : MonoBehaviour
             Application.CanStreamedLevelBeLoaded(destinationScene))
         {
             entered = true;
+            player.SaveCampaignInventory();
             SceneManager.LoadSceneAsync(destinationScene);
             return;
         }
@@ -108,6 +109,7 @@ public sealed class LevelExitPortal : MonoBehaviour
         }
 
         entered = true;
+        player.SaveCampaignInventory();
         SceneManager.LoadSceneAsync(destination);
     }
 

@@ -11797,7 +11797,7 @@ MonoBehaviour:
     animTriggerName: Magic2
     icon: {fileID: 21300000, guid: 5e8b34f66552ec046b3a807dcdc87bfa, type: 3}
     magicCost: 2
-    unlocked: 0
+    unlocked: 1
     cooldown: 2
     activationSound: {fileID: 8300000, guid: 58313deace7fe3b45b5fd5fba5033982, type: 3}
   - displayName: Mulus's Shield
@@ -11825,6 +11825,9 @@ MonoBehaviour:
   maxStepHeight: 1.2
   stepProbeForward: 0.08
   stepSkin: 0.02
+  maxVaultHeight: 7
+  vaultReach: 0.9
+  vaultDuration: 0.333
   dynamicallyMovingX: 0
   magicIcon: {fileID: 1604663655312637317}
 --- !u!50 &3667069601036399730

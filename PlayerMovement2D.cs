@@ -145,6 +145,12 @@ public class PlayerMovement2D : MonoBehaviour
     private static readonly int GrabbedAnimation = Animator.StringToHash("Base Layer.PlayerSquidGrabbed");
     private static readonly int IdleAnimation = Animator.StringToHash("Base Layer.Idle");
     private float startingTime;
+    private int? finishTime;
+    private bool waitingForBike;
+    private bool winStarted;
+    private static readonly int BikeHopOnAnimation = Animator.StringToHash("Base Layer.BikeHopOn");
+    private bool tallJumpInProgress;
+    private static readonly bool BlockTallJumpVaults = false;
 
     void Start()
     {
@@ -157,6 +163,12 @@ public class PlayerMovement2D : MonoBehaviour
         animator = GetComponent<Animator>();
         audio = gameObject.GetComponent<AudioSource>();
         clipAmmo = clipSize;
+        if (CampaignInventory.Enabled)
+        {
+            ammo = CampaignInventory.Ammo;
+            magic = CampaignInventory.Magic;
+            clipAmmo = Mathf.Min(clipSize, ammo);
+        }
         flash.SetActive(true);
         playerCollider = GetComponent<Collider2D>();
         signText.clearText();
@@ -262,7 +274,12 @@ public class PlayerMovement2D : MonoBehaviour
         // Ground check
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         cantDrop = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayerSolid);
-        if ((input.JumpHeld || input.JumpPressed) && canMove && upDownInput >= 0f &&
+        if (isGrounded && rb.linearVelocity.y <= 0f)
+            tallJumpInProgress = false;
+        bool canVaultWithVerticalInput = BlockTallJumpVaults
+            ? !tallJumpInProgress && Mathf.Approximately(upDownInput, 0f)
+            : upDownInput >= 0f;
+        if ((input.JumpHeld || input.JumpPressed) && canMove && canVaultWithVerticalInput &&
             Mathf.Abs(moveInput) >= 0.75f && TryBeginVault(Mathf.Sign(moveInput)))
         {
             input.ConsumeFire();
@@ -330,7 +347,10 @@ public class PlayerMovement2D : MonoBehaviour
             animator.ResetTrigger("JumpKick");
             audio.PlayOneShot(clips[4]);
             if (moveInput == 0 && upDownInput > 0)
+            {
+                tallJumpInProgress = true;
                 rb.linearVelocity = new Vector2(0, jumpForce * 1.7f);
+            }
             else if (moveInput == 0 && upDownInput < 0 && !cantDrop)
             {
                 //dip through platform
@@ -525,35 +545,88 @@ public class PlayerMovement2D : MonoBehaviour
         clipAmmo = 25;
         ammo += 25;
     }
-    public IEnumerator win()
+    public void win()
     {
-        timeText.text = "Time " + (int)(Time.time - startingTime);
+        if (winStarted || waitingForBike)
+            return;
+
+        finishTime ??= Mathf.Max(0, (int)(Time.time - startingTime));
+        winStarted = true;
+        StartCoroutine(ShowLevelResults(finishTime.Value));
+    }
+
+    private IEnumerator ShowLevelResults(int elapsedSeconds)
+    {
+        SaveCampaignInventory();
+        var scene = SceneManager.GetActiveScene();
+        string bestTimeKey = scene.name + "_BestTime";
+        bool newBestTime = elapsedSeconds < PlayerPrefs.GetInt(bestTimeKey, int.MaxValue);
+        if (newBestTime)
+        {
+            PlayerPrefs.SetInt(bestTimeKey, elapsedSeconds);
+            PlayerPrefs.Save();
+        }
+
+        int minutes = elapsedSeconds / 60;
+        int seconds = elapsedSeconds % 60;
+        timeText.text = $"Time " + elapsedSeconds + (newBestTime ? " (new best time)" : "");
         killsText.text = "Kills " + kills;
         shotsText.text = "Shots " + shotsTaken;
-        if((int)(Time.time - startingTime) <= PlayerPrefs.GetInt(SceneManager.GetActiveScene().name + "_BestTime", 999) || PlayerPrefs.GetInt(SceneManager.GetActiveScene().name + "_BestTime", 999) == 0)
-        {
-            print("New Best Time!");
-            PlayerPrefs.SetInt(SceneManager.GetActiveScene().name + "_BestTime", (int)(Time.time - startingTime));
-
-        }
         int rankValue = (kills+9)/10;
         if(rankValue > ranks.Length - 1)
             rankValue = ranks.Length - 1;
-        int timeRankValue = (int)(Time.time - startingTime) / 45;
+        int timeRankValue = elapsedSeconds / 45;
         if(timeRankValue > timeRanks.Length - 1)
             timeRankValue = timeRanks.Length - 1;
         ranksText.text = timeRanks[timeRankValue] + " " + ranks[rankValue];
         StatScreen.SetActive(true);
         dead = true;
         yield return new WaitForSeconds(6);
-        SceneManager.LoadSceneAsync(SceneManager.GetActiveScene().buildIndex+1);
+        SceneManager.LoadSceneAsync(scene.buildIndex + 1);
 
     }
+
+    internal void SaveCampaignInventory() => CampaignInventory.Save(ammo, magic);
     public void disappear()
     {
+        if (winStarted || waitingForBike)
+            return;
+
+        finishTime = Mathf.Max(0, (int)(Time.time - startingTime));
+        waitingForBike = true;
         dead = true;
-        cam.gameObject.SetActive(false);
-        bikeAnim.Play("BikeHopOn");
+        StatScreen.SetActive(false);
+        if (cam != null)
+            cam.gameObject.SetActive(false);
+        if (bikeAnim == null || !bikeAnim.isActiveAndEnabled || !bikeAnim.HasState(0, BikeHopOnAnimation))
+        {
+            waitingForBike = false;
+            win();
+            return;
+        }
+
+        StartCoroutine(WinAfterBikeAnimation());
+    }
+
+    private IEnumerator WinAfterBikeAnimation()
+    {
+        var previousCullingMode = bikeAnim.cullingMode;
+        bikeAnim.cullingMode = AnimatorCullingMode.AlwaysAnimate;
+        bikeAnim.Play(BikeHopOnAnimation, 0, 0f);
+        bikeAnim.Update(0f);
+        yield return null;
+        while (bikeAnim != null && bikeAnim.isActiveAndEnabled)
+        {
+            var state = bikeAnim.GetCurrentAnimatorStateInfo(0);
+            if (state.fullPathHash == BikeHopOnAnimation && state.normalizedTime >= 1f)
+                break;
+            yield return null;
+        }
+
+        if (bikeAnim != null)
+            bikeAnim.cullingMode = previousCullingMode;
+        waitingForBike = false;
+        win();
     }
     void resetLayer()
     {

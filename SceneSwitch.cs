@@ -162,6 +162,12 @@ public class SceneSwitch : MonoBehaviour
         }
     }
     public void loadScene(string sceneName){
+        if (CampaignInventory.Enabled && SceneManager.GetActiveScene().name == "BikeScene" && sceneName == "Cutscene2")
+        {
+            var bike = FindFirstObjectByType<BikeController>();
+            if (bike != null)
+                CampaignInventory.Save(bike.ammo, CampaignInventory.Magic);
+        }
         Time.timeScale = 1.0f;
         AudioListener.pause = false;
         SceneManager.LoadSceneAsync(sceneName);
@@ -234,6 +240,8 @@ public class SceneSwitch : MonoBehaviour
         difficultyText.text = diffNames[difficulty];
     }
     public void startAnim(){
+        if (SceneManager.GetActiveScene().name == "Title")
+            CampaignInventory.ResetForNewGame();
         if (cutsceneAnimator != null)
             cutsceneAnimator.Play("TitleCutscene");
     }

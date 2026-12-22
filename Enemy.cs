@@ -501,6 +501,8 @@ public class Enemy : MonoBehaviour
     }
     void NewScene()
     {
+        if (player != null && player.TryGetComponent<PlayerMovement2D>(out var controller) && !controller.dead)
+            controller.SaveCampaignInventory();
         SceneManager.LoadScene(sceneToSwitch);
     }
 }
