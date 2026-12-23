@@ -1349,7 +1349,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5948c82c7e9390042938870c9067eb8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localizationKey: C0V1
+  localizationKey: EP2C1_02
 --- !u!114 &114353444
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10567,7 +10567,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5948c82c7e9390042938870c9067eb8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localizationKey: C0V1
+  localizationKey: EP2C1_03
 --- !u!114 &974203587
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -23686,7 +23686,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5948c82c7e9390042938870c9067eb8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localizationKey: C0V1
+  localizationKey: EP2C1_01
 --- !u!114 &1561769871
 MonoBehaviour:
   m_ObjectHideFlags: 0

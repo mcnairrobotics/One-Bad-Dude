@@ -127,7 +127,7 @@ public class LocalizationManager : MonoBehaviour
         return text.Trim();
     }
 
-    public string GetText(string key)
+    public string GetText(string key, string fallback = null)
     {
         if (!translations.ContainsKey(key))
         {
@@ -135,7 +135,7 @@ public class LocalizationManager : MonoBehaviour
                 $"Missing localization key: {key}"
             );
 
-            return "[" + key + "]";
+            return fallback ?? "[" + key + "]";
         }
 
         if (!translations[key].ContainsKey(currentLanguage))
@@ -151,16 +151,14 @@ public class LocalizationManager : MonoBehaviour
 
         if (string.IsNullOrEmpty(text))
         {
-            Debug.LogWarning(
-                $"Empty translation for {key} " +
-                $"in {currentLanguage}"
-            );
-
-            return "[" + key + "]";
+            return translations[key].TryGetValue(Language.English, out string english) && !string.IsNullOrEmpty(english)
+                ? english
+                : fallback ?? "[" + key + "]";
         }
 
         return text;
     }
+
     public void SetLanguage(int langNum)
     {
         currentLanguage = (Language)langNum;
@@ -247,7 +245,7 @@ public class LocalizationManager : MonoBehaviour
     // CSV PARSER
     // =====================================================
 
-    private List<string[]> ParseCSV(string csv)
+    public static List<string[]> ParseCSV(string csv)
     {
         List<string[]> rows =
             new List<string[]>();

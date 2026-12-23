@@ -1673,7 +1673,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5948c82c7e9390042938870c9067eb8f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  localizationKey: BUTTON1
+  localizationKey: C23_READY
 --- !u!1 &581416702
 GameObject:
   m_ObjectHideFlags: 0

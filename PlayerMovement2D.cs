@@ -53,6 +53,7 @@ public class PlayerMovement2D : MonoBehaviour
     public TMPro.TMP_Text shotsText;
     public TMPro.TMP_Text killsText;
     public TMPro.TMP_Text timeText;
+    public TMPro.TMP_Text timeText2;
     public bool Melee;
     bool canBeHit = true;
     public TMPro.TMP_Text ranksText;
@@ -569,7 +570,8 @@ public class PlayerMovement2D : MonoBehaviour
 
         int minutes = elapsedSeconds / 60;
         int seconds = elapsedSeconds % 60;
-        timeText.text = $"Time " + elapsedSeconds + (newBestTime ? " (new best time)" : "");
+        timeText.text = $"Time " + elapsedSeconds;
+        timeText2.text = (newBestTime ? "(new best time)" : "");
         killsText.text = "Kills " + kills;
         shotsText.text = "Shots " + shotsTaken;
         int rankValue = (kills+9)/10;

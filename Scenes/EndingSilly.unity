@@ -216,6 +216,7 @@ GameObject:
   - component: {fileID: 174757823}
   - component: {fileID: 174757825}
   - component: {fileID: 174757824}
+  - component: {fileID: 7000000000174757824}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -1082,6 +1083,7 @@ GameObject:
   - component: {fileID: 463558340}
   - component: {fileID: 463558342}
   - component: {fileID: 463558341}
+  - component: {fileID: 7000000000463558341}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -1455,6 +1457,7 @@ GameObject:
   - component: {fileID: 542458325}
   - component: {fileID: 542458327}
   - component: {fileID: 542458326}
+  - component: {fileID: 7000000000542458326}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -2464,6 +2467,7 @@ GameObject:
   - component: {fileID: 964206041}
   - component: {fileID: 964206043}
   - component: {fileID: 964206042}
+  - component: {fileID: 7000000000964206042}
   m_Layer: 5
   m_Name: Text (TMP) (2)
   m_TagString: Untagged
@@ -4216,6 +4220,58 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7615807046583587409}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!114 &7000000000174757824
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 174757822}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5948c82c7e9390042938870c9067eb8f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  localizationKey: ENDING_SILLY_02
+--- !u!114 &7000000000463558341
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 463558339}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5948c82c7e9390042938870c9067eb8f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  localizationKey: F1D1
+--- !u!114 &7000000000542458326
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 542458324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5948c82c7e9390042938870c9067eb8f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  localizationKey: ENDING_SILLY_END
+--- !u!114 &7000000000964206042
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 964206040}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5948c82c7e9390042938870c9067eb8f, type: 3}
+  m_Name:
+  m_EditorClassIdentifier:
+  localizationKey: ENDING_SILLY_03
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
