@@ -9,15 +9,15 @@ internal sealed class MagicSelectionWheel
     private const float OuterRadius = 238f;
     private const float IconRadius = 157f;
     private const float Slowdown = 0.2f;
-    private static readonly Color SlotColor = new Color32(46, 29, 58, 246);
-    private static readonly Color HighlightColor = new Color32(109, 50, 133, 255);
-    private static readonly Color Gold = new Color32(250, 212, 156, 255);
-    private static readonly Color LockedColor = new Color32(13, 10, 17, 255);
 
     private readonly PlayerMovement2D player;
     private Canvas canvas;
     private RectTransform plate;
     private TMP_Text label;
+    private TMP_Text heading;
+    private TMP_Text controls;
+    private Image backdrop;
+    private MagicWheelSector wheelBase;
     private MagicWheelSector[] sectors;
     private UnityEngine.UI.Image[] icons;
     private Outline[] iconOutlines;
@@ -139,18 +139,29 @@ internal sealed class MagicSelectionWheel
         Time.fixedDeltaTime = previousStep;
     }
 
+    public void Dispose()
+    {
+        Close();
+        if (canvas != null)
+            Object.Destroy(canvas.gameObject);
+    }
+
     private void Refresh()
     {
+        backdrop.color = player.MagicWheelBackdropColor;
+        wheelBase.color = player.MagicWheelBaseColor;
+        label.color = heading.color = controls.color = player.MagicWheelTextColor;
         for (int i = 0; i < sectors.Length; i++)
         {
             var spell = player.magicDataArray[i];
             bool unlocked = spell is { unlocked: true };
             bool selected = unlocked && i == focused;
-            sectors[i].color = unlocked ? (selected ? HighlightColor : SlotColor) : LockedColor;
+            sectors[i].color = unlocked ? (selected ? player.MagicWheelHighlightColor : player.MagicWheelSlotColor) : player.MagicWheelLockedColor;
             icons[i].sprite = spell?.icon;
             icons[i].enabled = icons[i].sprite != null;
             icons[i].color = unlocked ? (selected ? Color.white : new Color(0.8f, 0.8f, 0.8f)) : Color.black;
             icons[i].rectTransform.localScale = Vector3.one * (selected ? 1.15f : 1f);
+            iconOutlines[i].effectColor = player.MagicWheelIconOutlineColor;
             iconOutlines[i].enabled = selected;
         }
 
@@ -163,7 +174,7 @@ internal sealed class MagicSelectionWheel
     private void Build()
     {
         var overlay = new GameObject("Magic Selection Wheel", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
-        overlay.transform.SetParent(player.transform, false);
+        UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(overlay, player.gameObject.scene);
         canvas = overlay.GetComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = 100;
@@ -172,11 +183,10 @@ internal sealed class MagicSelectionWheel
         scaler.referenceResolution = new Vector2(1280, 720);
         scaler.screenMatchMode = CanvasScaler.ScreenMatchMode.Expand;
 
-        var dim = Create<UnityEngine.UI.Image>("Backdrop", overlay.transform, Vector2.zero, Vector2.zero);
-        dim.color = new Color(0.03f, 0.02f, 0.05f, 0.62f);
-        dim.rectTransform.anchorMin = Vector2.zero;
-        dim.rectTransform.anchorMax = Vector2.one;
-        dim.rectTransform.sizeDelta = Vector2.zero;
+        backdrop = Create<UnityEngine.UI.Image>("Backdrop", overlay.transform, Vector2.zero, Vector2.zero);
+        backdrop.rectTransform.anchorMin = Vector2.zero;
+        backdrop.rectTransform.anchorMax = Vector2.one;
+        backdrop.rectTransform.sizeDelta = Vector2.zero;
 
         plate = Rect("Wheel", overlay.transform, new Vector2(480, 480), Vector2.zero);
         sectors = new MagicWheelSector[player.magicDataArray.Length];
@@ -187,20 +197,19 @@ internal sealed class MagicSelectionWheel
             ? player.MagicWheelOutline
             : Resources.Load<Texture2D>("MagicWheelOutline");
         frame.enabled = frame.texture != null;
-        AddSector("Base", 0f, 360f, 0f, OuterRadius, LockedColor);
+        wheelBase = AddSector("Base", 0f, 360f, 0f, OuterRadius);
 
         for (int i = 0; i < sectors.Length; i++)
         {
             float angle = FirstAngle - Slice * i;
             sectors[i] = AddSector($"Slot {i + 1}", angle, Slice - Mathf.Min(2f, Slice / 5f),
-                InnerRadius, OuterRadius - 4f, SlotColor);
+                InnerRadius, OuterRadius - 4f);
             float radians = angle * Mathf.Deg2Rad;
             Vector2 center = new Vector2(Mathf.Cos(radians), Mathf.Sin(radians)) * IconRadius;
             float iconSize = Mathf.Min(116f, IconRadius * Mathf.Sin(Mathf.Min(Slice / 2f, 90f) * Mathf.Deg2Rad));
             icons[i] = Create<UnityEngine.UI.Image>($"Icon {i + 1}", plate, Vector2.one * iconSize, center);
             icons[i].preserveAspect = true;
             iconOutlines[i] = icons[i].gameObject.AddComponent<Outline>();
-            iconOutlines[i].effectColor = Gold;
             iconOutlines[i].effectDistance = new Vector2(2f, 2f);
             iconOutlines[i].enabled = false;
         }
@@ -209,8 +218,10 @@ internal sealed class MagicSelectionWheel
         label.enableAutoSizing = true;
         label.fontSizeMin = 14;
         label.fontSizeMax = 21;
-        AddText("Heading", new Vector2(360, 44), new Vector2(0, 277), 28).text = "MAGIC";
-        AddText("Controls", new Vector2(560, 32), new Vector2(0, -274), 18).text =
+        heading = AddText("Heading", new Vector2(360, 44), new Vector2(0, 277), 28);
+        heading.text = "MAGIC";
+        controls = AddText("Controls", new Vector2(560, 32), new Vector2(0, -274), 18);
+        controls.text =
             "Aim and release, or click a spell";
     }
 
@@ -219,15 +230,16 @@ internal sealed class MagicSelectionWheel
         var text = Create<TextMeshProUGUI>(name, plate, size, position);
         text.alignment = TextAlignmentOptions.Center;
         text.fontSize = fontSize;
-        text.color = Gold;
         return text;
     }
 
-    private MagicWheelSector AddSector(string name, float angle, float sweep, float inner, float outer, Color color)
+    private MagicWheelSector AddSector(string name, float angle, float sweep, float inner, float outer)
     {
-        var sector = Create<MagicWheelSector>(name, plate, Vector2.one * outer * 4f, Vector2.zero);
+        var rect = Rect(name, plate, Vector2.one * outer * 4f, Vector2.zero);
+        rect.gameObject.AddComponent<CanvasRenderer>();
+        var sector = rect.gameObject.AddComponent<MagicWheelSector>();
+        sector.raycastTarget = false;
         sector.Configure(angle, sweep, inner, outer);
-        sector.color = color;
         return sector;
     }
 

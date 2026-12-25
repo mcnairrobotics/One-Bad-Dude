@@ -39,6 +39,9 @@ public class Enemy : MonoBehaviour
     private readonly AirborneUnstick airborneUnstick = new AirborneUnstick();
     private Vector2 moveDirection;
     private Transform player;
+    private PlayerMovement2D playerController;
+    private bool PlayerCanBeTargeted => player != null &&
+        (playerController == null || playerController.CanBeTargetedByEnemies);
     private float nextDirectionChangeTime;
     private float nextShootTime;
     private AudioSource audio;
@@ -93,10 +96,11 @@ public class Enemy : MonoBehaviour
         }
         wallFilter.SetLayerMask(obstacleLayer | LayerMask.GetMask("SolidGround"));
         wallFilter.useTriggers = false;
-        player = GameObject.FindGameObjectWithTag("Player").transform;
-        PickRandomDirection();
-        if(PlayerPrefs.GetInt("Difficulty") != 0 && health < 6)
-            health += Random.Range(0, 2);//enemies have random extra 1 health on med/hard
+        FindPlayer();
+        if (player != null)
+            PickRandomDirection();
+        if(PlayerPrefs.GetInt("Difficulty") == 2 && health < 6)
+            health += 1;//enemies have random extra 1 health on med/hard
         else if(PlayerPrefs.GetInt("Difficulty") == 1)//bosses on med get 3/2 health
         {
             health *= 3;
@@ -116,7 +120,7 @@ public class Enemy : MonoBehaviour
             return;
         if (player == null)
         {
-            player = GameObject.FindGameObjectWithTag("Player").transform;
+            FindPlayer();
             return;
         }
         if (alwaysLookTowardsPlayer)
@@ -127,6 +131,12 @@ public class Enemy : MonoBehaviour
         // isGrounded = Physics2D.Raycast(groundCheck.position, Vector2.down, groundCheckDistance, groundLayer);
         isGrounded = Physics2D.OverlapCircle(groundCheck.position, groundCheckRadius, groundLayer);
         anim.SetBool("Falling", !isGrounded);
+        if (!PlayerCanBeTargeted)
+        {
+            ClearPlayerDetection();
+            if (IsAttacking())
+                anim.Play("ThugIdle", 0, 0f);
+        }
         if (IsRecoiling() || lunging)
             return;
 
@@ -137,7 +147,7 @@ public class Enemy : MonoBehaviour
             return;
         }
 
-        if (enableMeleeGrab && Time.time >= nextGrabTime &&
+        if (enableMeleeGrab && PlayerCanBeTargeted && Time.time >= nextGrabTime &&
             Vector2.Distance(transform.position, player.position) <= grabRange &&
             HasClearPathToPlayer() && player.TryGetComponent<PlayerMovement2D>(out var target) &&
             target.TryBeginGrab(this, escapePresses, grabLiftHeight))
@@ -206,7 +216,7 @@ public class Enemy : MonoBehaviour
     // Animation Event: the float argument is the maximum travel in world units.
     public void LungeTowardPlayer(float distance)
     {
-        if (dead || stopWhileAttacking || rb == null || player == null || IsRecoiling() || !(distance > 0f))
+        if (dead || stopWhileAttacking || rb == null || !PlayerCanBeTargeted || IsRecoiling() || !(distance > 0f))
             return;
 
         float deltaX = player.position.x - rb.position.x;
@@ -236,7 +246,7 @@ public class Enemy : MonoBehaviour
             return;
         }
 
-        float travel = Mathf.Min(lungeRemaining, lungeSpeed * Time.fixedDeltaTime);
+        float travel = PlayerCanBeTargeted ? Mathf.Min(lungeRemaining, lungeSpeed * Time.fixedDeltaTime) : 0f;
         if (travel <= 0.001f)
         {
             lunging = false;
@@ -298,13 +308,17 @@ public class Enemy : MonoBehaviour
 
     void DetectPlayer()
     {
+        if (!PlayerCanBeTargeted)
+            return;
+
         Vector2 dirToPlayer = (player.position - Eyes.position).normalized;
         float distance = Vector2.Distance(transform.position, player.position);
         float yDistance = Mathf.Abs(transform.position.y - player.position.y);
         bool inAttackRange = distance <= visionRange && yDistance < yVisionRange;
         if(distance < 5f)
         {
-            player.GetComponent<PlayerMovement2D>().Melee = true;
+            if (playerController != null)
+                playerController.Melee = true;
             inMyMeleeRange = true;
             if(hasMeleeAttack && HasClearPathToPlayer())
             {
@@ -314,8 +328,8 @@ public class Enemy : MonoBehaviour
         }
         else
         {
-            if(inMyMeleeRange == true)
-                player.GetComponent<PlayerMovement2D>().Melee = false;
+            if (inMyMeleeRange && playerController != null)
+                playerController.Melee = false;
             inMyMeleeRange = false;
         }
         if (inAttackRange)
@@ -343,7 +357,7 @@ public class Enemy : MonoBehaviour
 
     void FacePlayer()
     {
-        if (player == null)
+        if (!PlayerCanBeTargeted)
             return;
 
         FaceHorizontal(player.position.x - transform.position.x);
@@ -374,7 +388,7 @@ public class Enemy : MonoBehaviour
 
     void ShootAtPlayer()
     {
-        if (dead || (IsRecoiling() && !screwClearance) || bulletPrefab == null || firePoint == null)
+        if (dead || !PlayerCanBeTargeted || (IsRecoiling() && !screwClearance) || bulletPrefab == null || firePoint == null)
             return;
 
         audio.PlayOneShot(clips[0]);
@@ -386,6 +400,25 @@ public class Enemy : MonoBehaviour
         {
             bullet.GetComponent<Bullet>().failOnStart = true;
         }
+    }
+
+    private void FindPlayer()
+    {
+        var target = GameObject.FindGameObjectWithTag("Player");
+        player = target != null ? target.transform : null;
+        playerController = target != null ? target.GetComponent<PlayerMovement2D>() : null;
+    }
+
+    private void ClearPlayerDetection()
+    {
+        playerInSight = false;
+        smellsPlayer = false;
+        if (inMyMeleeRange && playerController != null)
+            playerController.Melee = false;
+        inMyMeleeRange = false;
+        anim.ResetTrigger("Attack");
+        if (hasMeleeAttack)
+            anim.ResetTrigger("Melee");
     }
 
     private bool IsRecoiling() =>

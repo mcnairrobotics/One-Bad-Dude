@@ -5073,7 +5073,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a279d7d2b9ad68842bc04fa528373b14, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  maxHealth: 85
+  maxHealth: 100
   damages:
   - {fileID: 1106896508}
   - {fileID: 663850759}

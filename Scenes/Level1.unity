@@ -17746,76 +17746,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 689300860}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &476097521
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 703163614}
-    m_Modifications:
-    - target: {fileID: 3004317997039359719, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: 'm_Materials.Array.data[0]'
-      value: 
-      objectReference: {fileID: 2100000, guid: 5053344f07faad84f9ca05f2bc7028ba, type: 2}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalScale.y
-      value: 3.7143464
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -8.44
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 18.76
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -19.9001
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 0.7998343
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: -0.09805943
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0.13609344
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0.57630545
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: -18.284
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 6.329
-      objectReference: {fileID: 0}
-    - target: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 70.528
-      objectReference: {fileID: 0}
-    - target: {fileID: 7682359829220081290, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-      propertyPath: m_Name
-      value: Wall (17)
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
---- !u!4 &476097522 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 5470674142339761624, guid: ce2e4b7f25ca45a4098a9076b25dba80, type: 3}
-  m_PrefabInstance: {fileID: 476097521}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &482175435
 GameObject:
   m_ObjectHideFlags: 0
@@ -22222,7 +22152,6 @@ Transform:
   - {fileID: 1274365367}
   - {fileID: 6496810055485925070}
   - {fileID: 385720132}
-  - {fileID: 476097522}
   - {fileID: 2050841807}
   - {fileID: 318556297}
   - {fileID: 5470674143068053443}
@@ -27890,7 +27819,7 @@ PrefabInstance:
     - target: {fileID: 8569866209957318742, guid: 63ef99e4d3ee3444b85c54b88ea4f177, type: 3}
       propertyPath: 'm_Materials.Array.data[0]'
       value: 
-      objectReference: {fileID: 2100000, guid: 91f08ffb431daf34e87eb7bd182925ae, type: 2}
+      objectReference: {fileID: 2100000, guid: c7dec3be3a41d6941be80a1623ddd78c, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 8925555112022472857, guid: 63ef99e4d3ee3444b85c54b88ea4f177, type: 3}

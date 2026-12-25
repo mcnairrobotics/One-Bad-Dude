@@ -70,6 +70,21 @@ public class PlayerMovement2D : MonoBehaviour
     public int maxMagic = 10;
     public Slider magicSlider;
     public int magicIndex = 0;
+    [Header("Magic Wheel Appearance")]
+    [SerializeField] private Color magicWheelBackdropColor = new Color(0.03f, 0.02f, 0.05f, 0.62f);
+    [SerializeField] private Color magicWheelBaseColor = new Color32(13, 10, 17, 120);
+    [SerializeField] private Color magicWheelSlotColor = new Color32(46, 29, 58, 165);
+    [SerializeField] private Color magicWheelHighlightColor = new Color32(0, 255, 129, 160);
+    [SerializeField] private Color magicWheelLockedColor = new Color32(13, 10, 17, 120);
+    [SerializeField] private Color magicWheelTextColor = new Color32(250, 212, 156, 255);
+    [SerializeField] private Color magicWheelIconOutlineColor = new Color32(250, 212, 156, 255);
+    internal Color MagicWheelBackdropColor => magicWheelBackdropColor;
+    internal Color MagicWheelBaseColor => magicWheelBaseColor;
+    internal Color MagicWheelSlotColor => magicWheelSlotColor;
+    internal Color MagicWheelHighlightColor => magicWheelHighlightColor;
+    internal Color MagicWheelLockedColor => magicWheelLockedColor;
+    internal Color MagicWheelTextColor => magicWheelTextColor;
+    internal Color MagicWheelIconOutlineColor => magicWheelIconOutlineColor;
     [SerializeField] private Texture2D magicWheelOutline;
     internal Texture2D MagicWheelOutline => magicWheelOutline;
     [System.Serializable]
@@ -134,10 +149,25 @@ public class PlayerMovement2D : MonoBehaviour
     public Image magicIcon;
 
     private Collider2D playerCollider;
+    private Door hidingDoor;
+    private readonly System.Collections.Generic.List<Renderer> doorHiddenRenderers = new();
+    private bool simulatedBeforeDoor;
+    private float doorSafetyUntil;
+    private bool finishingLevel;
+    internal bool IsInsideDoor => hidingDoor != null;
+    internal Vector2 DoorMovement => input != null && input.Move.sqrMagnitude > 0.01f
+        ? input.Move
+        : new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+    internal bool CanBeTargetedByEnemies => isActiveAndEnabled && !BlocksEnemyDamage && Time.time >= doorSafetyUntil;
+    private bool BlocksEnemyDamage => dead || IsInsideDoor || finishingLevel ||
+        (animator != null && (IsFinishAnimation(animator.GetCurrentAnimatorStateInfo(0)) ||
+         (animator.IsInTransition(0) && IsFinishAnimation(animator.GetNextAnimatorStateInfo(0)))));
+
+    private static bool IsFinishAnimation(AnimatorStateInfo state) =>
+        state.IsName("PlayerDisappear") || state.IsName("Win") || state.IsName("Win2");
     private readonly AirborneUnstick airborneUnstick = new AirborneUnstick();
     private Enemy grabber;
     private RigidbodyConstraints2D constraintsBeforeGrab;
-    private TMP_Text grabPrompt;
     private int grabPressesRemaining;
     private bool playingGrabAnimation;
     private float grabTargetHeight;
@@ -177,6 +207,9 @@ public class PlayerMovement2D : MonoBehaviour
     }
     public void PlayClip(int clipNum)
     {
+        if (IsInsideDoor && clipNum != 1)
+            return;
+
         if (clipNum == 0)
         {
             ammo -= 1;
@@ -214,6 +247,15 @@ public class PlayerMovement2D : MonoBehaviour
             return;
         }
 
+        if (IsInsideDoor)
+        {
+            if (input.ReloadPressed && Time.timeScale > 0f)
+                ReloadWeapon(false);
+            input.ConsumeFire();
+            input.ClearFrameInput();
+            return;
+        }
+
         if (vaulting)
         {
             input.ConsumeFire();
@@ -229,8 +271,6 @@ public class PlayerMovement2D : MonoBehaviour
             input.ClearFrameInput();
             if (dead || grabPressesRemaining <= 0)
                 grabber.EndGrab();
-            else
-                grabPrompt.text = $"Mash buttons to break free!";
             return;
         }
 
@@ -331,17 +371,7 @@ public class PlayerMovement2D : MonoBehaviour
         }
         else if (input.ReloadPressed && isGrounded && !machinegunMode)//reload
         {
-            if(ammo > 0)
-            {
-                animator.SetTrigger("Reload");
-                PlayClip(1);
-                if(ammo < clipSize)
-                    clipAmmo = ammo;
-                else
-                    clipAmmo = clipSize;
-            }
-            
-            // moveInput = 0;
+            ReloadWeapon(true);
         }
         else if (input.JumpPressed && isGrounded)
         {
@@ -455,12 +485,90 @@ public class PlayerMovement2D : MonoBehaviour
 
     private void OnDisable()
     {
+        if (hidingDoor != null)
+            ExitDoor(hidingDoor);
         EndVault(false);
         if (grabber != null)
             grabber.EndGrab();
         magicWheel?.Close();
         dialogue?.Close();
         magicUnlockHint?.Close();
+    }
+
+    private void OnDestroy()
+    {
+        magicWheel?.Dispose();
+    }
+
+    private void ReloadWeapon(bool animate)
+    {
+        if (ammo <= 0 || machinegunMode)
+            return;
+
+        if (animate)
+            animator.SetTrigger("Reload");
+        clipAmmo = Mathf.Min(ammo, clipSize);
+        PlayClip(1);
+        AmmoUpdate();
+    }
+
+    internal bool TryEnterDoor(Door door)
+    {
+        if (!CanBeTargetedByEnemies || vaulting || grabber != null || rb == null)
+            return false;
+
+        magicWheel?.Close();
+        dialogue?.Close();
+        hidingDoor = door;
+        simulatedBeforeDoor = rb.simulated;
+        rb.linearVelocity = Vector2.zero;
+        rb.simulated = false;
+        moveInput = 0f;
+        upDownInput = 0f;
+        Melee = false;
+        foreach (var renderer in GetComponentsInChildren<Renderer>(true))
+        {
+            if (renderer.forceRenderingOff)
+                continue;
+            renderer.forceRenderingOff = true;
+            doorHiddenRenderers.Add(renderer);
+        }
+        return true;
+    }
+
+    internal void ExitDoor(Door door)
+    {
+        if (hidingDoor != door)
+            return;
+
+        hidingDoor = null;
+        doorSafetyUntil = Time.time + 0.25f;
+        MoveToDoor(door);
+        rb.simulated = simulatedBeforeDoor;
+        foreach (var renderer in doorHiddenRenderers)
+            if (renderer != null)
+                renderer.forceRenderingOff = false;
+        doorHiddenRenderers.Clear();
+        justGotOffGround = true;
+    }
+
+    internal bool TryTransferDoor(Door source, Door destination)
+    {
+        if (hidingDoor != source)
+            return false;
+
+        hidingDoor = destination;
+        MoveToDoor(destination);
+        return true;
+    }
+
+    private void MoveToDoor(Door door)
+    {
+        var position = transform.position;
+        position.x = door.transform.position.x;
+        position.y = door.transform.position.y;
+        transform.position = position;
+        rb.position = position;
     }
 
     internal bool TryBeginGrab(Enemy enemy, int presses, float liftHeight)
@@ -484,10 +592,7 @@ public class PlayerMovement2D : MonoBehaviour
         playingGrabAnimation = animator.HasState(0, GrabbedAnimation);
         if (playingGrabAnimation)
             animator.Play(GrabbedAnimation, 0, 0f);
-        if (grabPrompt == null)
-            grabPrompt = CreateGrabPrompt();
-        grabPrompt.text = $"Mash buttons to break free!  {grabPressesRemaining}";
-        grabPrompt.transform.parent.gameObject.SetActive(true);
+        signText?.ShowTemporaryText("Mash buttons to break free!");
         return true;
     }
 
@@ -498,40 +603,11 @@ public class PlayerMovement2D : MonoBehaviour
 
         grabber = null;
         rb.constraints = constraintsBeforeGrab;
-        grabPrompt.transform.parent.gameObject.SetActive(false);
+        signText?.ClearTemporaryText();
         if (playingGrabAnimation && !dead && animator.isActiveAndEnabled && animator.HasState(0, IdleAnimation))
             animator.Play(IdleAnimation, 0, 0f);
     }
 
-    private TMP_Text CreateGrabPrompt()
-    {
-        var root = new GameObject("Grab Escape Prompt", typeof(RectTransform), typeof(Canvas), typeof(CanvasScaler));
-        root.transform.SetParent(transform, false);
-        var canvas = root.GetComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = 120;
-        var scaler = root.GetComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1280, 720);
-        var panel = new GameObject("Mash Prompt", typeof(RectTransform), typeof(UnityEngine.UI.Image));
-        var rect = (RectTransform)panel.transform;
-        rect.SetParent(root.transform, false);
-        rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.77f);
-        rect.sizeDelta = new Vector2(520f, 56f);
-        var background = panel.GetComponent<UnityEngine.UI.Image>();
-        background.color = new Color32(25, 16, 33, 0);
-        background.raycastTarget = false;
-        var label = new GameObject("Instructions", typeof(RectTransform)).AddComponent<TextMeshProUGUI>();
-        label.transform.SetParent(rect, false);
-        label.rectTransform.anchorMin = Vector2.zero;
-        label.rectTransform.anchorMax = Vector2.one;
-        label.rectTransform.offsetMin = label.rectTransform.offsetMax = Vector2.zero;
-        label.alignment = TextAlignmentOptions.Center;
-        label.fontSize = 27f;
-        label.color = new Color32(255, 220, 149, 255);
-        label.raycastTarget = false;
-        return label;
-    }
     public void revertToPistol()
     {
         machinegunMode = false;
@@ -636,6 +712,9 @@ public class PlayerMovement2D : MonoBehaviour
     }
 void FixedUpdate()
 {
+    if (IsInsideDoor)
+        return;
+
     if (vaulting)
     {
         if (dead || dynamicallyMovingX)
@@ -939,12 +1018,15 @@ void FixedUpdate()
     }
     void OnCollisionEnter2D(Collision2D collision)
     {
-        if (collision.gameObject.CompareTag("Danger") && dead == false)
+        if (BlocksEnemyDamage)
+            return;
+
+        if (collision.gameObject.CompareTag("Danger"))
         {
             health = 1;
             takeDmg();
         }
-        if (collision.gameObject.CompareTag("DangerSmall") && dead == false)
+        if (collision.gameObject.CompareTag("DangerSmall"))
         {
             takeDmg();
         }
@@ -952,7 +1034,7 @@ void FixedUpdate()
     }
     public void takeDmg()
     {
-        if(canBeHit && !Invulnerable)
+        if (canBeHit && !Invulnerable && !BlocksEnemyDamage)
         {
             EndVault(false);
             StartCoroutine("takeDamage");
@@ -1014,13 +1096,18 @@ void FixedUpdate()
         }
         if (collision.gameObject.name == ("Win"))
         {
-            animator.Play("Win");
+            finishingLevel = true;
+            if (Random.Range(0, 2) == 0)
+                animator.Play("Win");
+            else
+                animator.Play("Win2");
         }
         if (collision.gameObject.name == ("WinBike"))
         {
+            finishingLevel = true;
             animator.Play("PlayerDisappear");
         }
-        if (collision.gameObject.CompareTag("DangerSmall") && dead == false)
+        if (collision.gameObject.CompareTag("DangerSmall") && !BlocksEnemyDamage)
         {
             rb.linearVelocity = new Vector2(jumpForce*-2*transform.localScale.x, jumpForce * 1.7f);
             PlayClip(8);
